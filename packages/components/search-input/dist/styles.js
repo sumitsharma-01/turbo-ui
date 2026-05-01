@@ -1,0 +1,1 @@
+"use strict";import{cva as e}from"class-variance-authority";const t=e("flex items-center justify-center shrink-0",{variants:{size:{small:"size-200",large:"size-240"},theme:{light:"text-slate-500",dark:"text-white"}},defaultVariants:{size:"small",theme:"light"}});export{t as iconVariants};

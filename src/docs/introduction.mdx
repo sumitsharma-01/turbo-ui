@@ -1,0 +1,215 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Introduction" />
+
+# Turbo UI Design System
+
+A composable, tree-shakeable component library built with TypeScript, Tailwind CSS, and modern tooling.
+
+## ✨ Features
+
+- **🎯 Individual Component Packages** - Install only what you need
+- **📦 Version-Specific Imports** - `import Button from "@cspl/button@0.0.0"`
+- **🏗️ Component-Level Builds** - Independent builds and releases
+- **🌳 Tree-Shakeable** - Optimized bundle sizes
+- **💪 TypeScript First** - Full type safety and IntelliSense
+- **🎨 Tailwind CSS** - Consistent styling with utility classes
+- **📚 Comprehensive Testing** - Jest + React Testing Library
+- **🚀 GitHub Actions CI/CD** - Automated builds, tests, and releases
+- **📖 Storybook Documentation** - Interactive component playground
+
+---
+
+## 🚀 Quick Start
+
+### Installation
+
+#### 1. Configure NPM Registry
+
+Add the following to your `.npmrc` file to enable installation from Google Artifact Registry:
+
+```bash
+# Google Artifact Registry for @cspl scoped packages
+@cspl:registry=https://asia-south1-npm.pkg.dev/bikes-272910/turbo-ui/
+//asia-south1-npm.pkg.dev/bikes-272910/turbo-ui/:always-auth=true
+```
+
+#### 2. Install Packages
+
+Install individual components with specific versions:
+
+```bash
+# Install specific component versions
+npm install @cspl/button@0.0.0
+npm install @cspl/theme@0.0.0
+
+# Or install latest versions
+npm install @cspl/button
+npm install @cspl/theme
+```
+
+### Usage
+
+```jsx
+// Import components
+import Button from '@cspl/button';
+import { colors, spacing } from '@cspl/theme';
+
+// Import styles
+import '@cspl/theme/styles';
+
+function App() {
+  return (
+    <Button
+      variant="primary"
+      size="lg"
+      style={{ backgroundColor: colors.primary }}
+    >
+      Hello World
+    </Button>
+  );
+}
+```
+
+---
+
+## 📦 Available Packages
+
+| Package          | Version | Description                     | Installation                 |
+| ---------------- | ------- | ------------------------------- | ---------------------------- |
+| `@cspl/button` | `0.0.0` | Button component with variants  | `npm install @cspl/button` |
+| `@cspl/theme`  | `0.0.0` | Design tokens and CSS variables | `npm install @cspl/theme`  |
+
+---
+
+## 🏗️ Architecture
+
+### Component Structure
+
+```
+turbo-ui/
+├── packages/
+│   ├── components/
+│   │   └── button/          # Individual component
+│   │       ├── src/
+│   │       └── dist/        # Built output
+│   └── theme/               # Design system tokens
+│       ├── src/
+│       └── dist/            # Built CSS & tokens
+├── lib/                     # Dynamic entry points
+├── scripts/                 # Build & release tools
+└── docs/                    # Documentation
+```
+
+### Build System
+
+- **Component-Level Builds**: Each component builds independently
+- **Dynamic Exports**: `package.json` exports generated automatically
+- **Tree-Shaking**: Import only what you need
+- **TypeScript**: Full type definitions included
+
+### Versioning
+
+- **Individual Versioning**: Each component has its own version in `versions.json`
+- **Git Tags**: Automatic tagging (`component@version`)
+- **NPM Publishing**: Individual packages on npm registry
+- **GitHub Releases**: Automatic release notes and documentation
+
+---
+
+## 🛠️ Development
+
+### Creating Components
+
+```bash
+# Create a new component
+npm run create-component my-component
+
+# Or via GitHub Actions
+# Actions > Component Utils > create-component
+```
+
+### Building & Testing
+
+```bash
+# Build specific component
+npm run build:component button
+
+# Test specific component
+npm run test:component button
+
+# Build all components
+npm run build
+
+# Test all components
+npm run test
+```
+
+### Releasing
+
+```bash
+# Version a component
+npm run version:component button patch
+
+# Release a component
+npm run release:component button patch
+
+# Or use GitHub Actions for automated releases
+```
+
+---
+
+## 🔧 Configuration
+
+### Required Environment Variables
+
+```bash
+# For npm publishing
+NPM_TOKEN=your-npm-token
+```
+
+### GitHub Actions
+
+The system includes comprehensive GitHub Actions workflows:
+
+- **CI**: Quality checks and validation
+- **Component CI**: Individual component operations
+- **Auto Release**: Automatic releases on version changes
+- **Component Utils**: Management utilities
+
+---
+
+## 📚 Documentation
+
+- **Storybook**: Interactive component documentation and playground
+- **GitHub Workflows**: Complete CI/CD automation guide
+- **Component Development**: Creating and maintaining components
+- **Release Management**: Versioning and deployment processes
+
+---
+
+## 🤝 Contributing
+
+1. **Fork the repository**
+2. **Create a feature branch**: `git checkout -b feature/amazing-component`
+3. **Make your changes** following our development guidelines
+4. **Test thoroughly**: `npm run validate`
+5. **Submit a pull request**
+
+### Development Guidelines
+
+- Use TypeScript for all components
+- Follow the existing component structure
+- Include comprehensive tests
+- Update documentation as needed
+- Use semantic commit messages
+
+---
+
+## 📖 Next Steps
+
+- 🧩 [Component Development Guide](?path=/docs/documentation-component-development--docs)
+- 🚀 [GitHub Workflows Guide](?path=/docs/documentation-github-workflows--docs)
+- 🎨 [Design Tokens](?path=/docs/documentation-design-tokens--docs)
+
+---

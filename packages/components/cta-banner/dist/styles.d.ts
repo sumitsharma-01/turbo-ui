@@ -1,0 +1,12 @@
+export declare const widgetContainerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const cardClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const topSectionClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const profileRowClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const mediaWrapClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const mediaClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const contentClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const subtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const ctaRowClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const ctaItemClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

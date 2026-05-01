@@ -1,0 +1,42 @@
+{
+  "name": "@cspl/applied-filters-bar",
+  "version": "0.5.6",
+  "description": "AppliedFiltersBar component for displaying selected filters",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "applied-filters-bar",
+    "filters",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/filter-chip": "^0.20.2",
+    "@cspl/link-button": "^0.14.1",
+    "@cspl/slider": "^0.19.4",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

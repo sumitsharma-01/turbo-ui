@@ -1,0 +1,1 @@
+{"version":3,"file":"index-D6f-ZSep.js","sources":["../../../../../utils/mode/index.ts"],"sourcesContent":["export const Modes = {\n  Light: 'light',\n  Dark: 'dark',\n} as const;\n\nexport type Mode = typeof Modes[keyof typeof Modes];\n\n\n"],"names":["Modes","Light","Dark"],"mappings":"AAAO,MAAMA,EAAQ,CACnBC,MAAO,QACPC,KAAM"}

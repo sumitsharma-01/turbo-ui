@@ -1,0 +1,48 @@
+{
+  "name": "@cspl/top-header-space",
+  "version": "0.17.6",
+  "description": "Top Header Space component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/index.module.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "rooftop-banner",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/app-bar": "^0.15.1",
+    "@cspl/chip": "^0.11.3",
+    "@cspl/chip-button": "^0.2.4",
+    "@cspl/header-layout": "^0.0.3",
+    "@cspl/icon-button": "^0.6.4",
+    "@cspl/mobile-header": "^0.6.3",
+    "@cspl/search-input": "^0.4.4",
+    "@cspl/slider": "^0.19.4",
+    "@cspl/slider-carousel": "^0.12.4",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

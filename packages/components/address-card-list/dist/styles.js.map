@@ -1,0 +1,1 @@
+{"version":3,"file":"styles.js","sources":["../src/styles.ts"],"sourcesContent":["/* istanbul ignore file */\n\nexport const addressCardListClass =\n  \"flex flex-col w-full gap-160 px-120 py-160\";\n"],"names":["addressCardListClass"],"mappings":"AAEO,MAAMA,EACX"}

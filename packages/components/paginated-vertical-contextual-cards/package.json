@@ -1,0 +1,41 @@
+{
+  "name": "@cspl/paginated-vertical-contextual-cards",
+  "version": "0.3.117",
+  "description": "PaginatedVerticalContextualCards component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "paginated-vertical-contextual-cards",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/contextual-card": "^0.13.6",
+    "@cspl/observer": "^0.2.3",
+    "@cspl/pagination": "^0.7.48",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

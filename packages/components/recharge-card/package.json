@@ -1,0 +1,43 @@
+{
+  "name": "@cspl/recharge-card",
+  "version": "0.1.8",
+  "description": "RechargeCard component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "recharge-card",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/chip": "^0.11.3",
+    "@cspl/icon-button": "^0.6.4",
+    "@cspl/suggestion-card": "^0.11.3",
+    "@cspl/text": "^0.1.14",
+    "@cspl/text-input": "^0.5.4",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

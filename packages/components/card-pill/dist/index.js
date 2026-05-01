@@ -1,0 +1,1 @@
+"use strict";import{jsx as o}from"react/jsx-runtime";import"react";import{cardPillClass as s}from"./styles.js";const t=({children:r,tone:e="purple"})=>o("div",{className:s({tone:e}),children:r});export{t as default};

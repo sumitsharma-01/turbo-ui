@@ -1,0 +1,43 @@
+{
+  "name": "@cspl/car-card-slider",
+  "version": "0.27.6",
+  "description": "CarCardSlider component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "car-card-slider",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/button": "^0.5.3",
+    "@cspl/chip": "^0.11.3",
+    "@cspl/compact-car-card": "^0.29.12",
+    "@cspl/line-title": "^0.14.4",
+    "@cspl/slider": "^0.19.4",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

@@ -1,0 +1,249 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Publishing Setup" />
+
+# 📦 Publishing Setup Guide
+
+This guide explains how the repository is configured for publishing to Google Artifact Registry using Lerna for centralized package management.
+
+## 🔧 Registry Configuration
+
+The repository uses a mixed registry setup defined in `.npmrc`:
+
+```bash
+# Default registry for public packages
+registry=https://registry.npmjs.org
+
+# Google Artifact Registry for @cspl scoped packages
+@cspl:registry=https://asia-south1-npm.pkg.dev/bikes-272910/turbo-ui/
+//asia-south1-npm.pkg.dev/bikes-272910/turbo-ui/:always-auth=true
+```
+
+### How This Works
+
+1. **Public packages** (e.g., `react`, `lodash`) install from the standard npm registry
+2. **@cspl scoped packages** publish to and install from Google Artifact Registry
+3. **Authentication** is handled automatically through Google Cloud service account
+4. **Lerna** manages versioning and publishing for all packages
+
+## 🔐 Authentication Setup
+
+### GitHub Actions Secrets
+
+The workflows require the following secret to be configured:
+
+```bash
+PUBLISH_UI_TOKEN=your-google-service-account-json-key
+```
+
+### Service Account Permissions
+
+The Google Cloud service account needs the following permissions:
+
+- **Artifact Registry Writer** role for publishing packages
+- **Storage Object Viewer** role for reading existing packages
+
+### Local Development Setup
+
+For local publishing, authenticate with Google Cloud:
+
+```bash
+# Authenticate with Google Cloud
+gcloud auth login
+
+# Configure npm to use your authenticated session
+gcloud auth print-access-token | npm login --registry=https://asia-south1-npm.pkg.dev/bikes-272910/turbo-ui/
+```
+
+## 🚀 Publishing Process with Lerna
+
+### Automated Publishing
+
+The GitHub Actions workflows automatically:
+
+1. **Authenticate** to Google Cloud using the service account
+2. **Use .npmrc configuration** for registry authentication
+3. **Lerna handles versioning** based on conventional commits
+4. **Publish packages** to the correct registries based on scope
+
+### Lerna Publishing Commands
+
+```bash
+# Publish to latest tag
+npm run publish
+
+# Publish to beta tag
+npm run publish:beta
+
+# Complete release workflows
+npm run release          # Build + Version + Publish
+npm run release:beta     # Build + Beta Version + Publish Beta
+npm run release:auto     # Full automated release
+```
+
+### Version Management
+
+```bash
+# Auto-detect version bump from conventional commits
+npm run version
+
+# Force specific version bumps
+npm run version:patch    # 0.8.3 → 0.8.4
+npm run version:minor    # 0.8.3 → 0.9.0
+npm run version:major    # 0.8.3 → 1.0.0
+npm run version:beta     # Create beta version
+```
+
+### Manual Publishing
+
+For manual publishing, ensure you're authenticated:
+
+```bash
+# Build packages
+npm run build
+
+# Version packages (if needed)
+npm run version
+
+# Publish (uses .npmrc configuration)
+npm run publish
+```
+
+## 📦 Package Management
+
+### Check Package Status
+
+```bash
+# View all packages
+npm run packages
+
+# Check for changed packages
+npm run packages:changed
+
+# View dependency graph
+npm run packages:graph
+
+# Check package dependents
+npm run packages:dependents
+
+# Check package dependencies
+npm run packages:dependencies
+```
+
+### Conventional Commits with Commitizen
+
+Version bumps are automatically determined by commit messages. **All commits must use Commitizen**:
+
+```bash
+# Interactive commit creation (REQUIRED)
+npm run commit
+
+# This will guide you through creating conventional commits:
+# - Minor version (0.8.3 → 0.9.0): feat: add new button variant
+# - Patch version (0.8.3 → 0.8.4): fix: resolve button alignment
+# - Major version (0.8.3 → 1.0.0): feat!: redesign button API
+# - No version bump: docs: update README
+```
+
+## 🔍 Verification
+
+### Check Registry Configuration
+
+```bash
+# View current .npmrc settings
+cat .npmrc
+
+# Test authentication (dry run)
+npm publish --dry-run
+```
+
+### Verify Package Installation
+
+```bash
+# Install a @cspl package (from GAR)
+npm install @cspl/button
+
+# Install a public package (from npm)
+npm install react
+```
+
+### Check Lerna Status
+
+```bash
+# Check Lerna status
+npx lerna status
+
+# Check for changed packages
+npx lerna changed
+
+# View package versions
+npx lerna list
+```
+
+## 🛠️ Troubleshooting
+
+### Authentication Issues
+
+1. **Check service account key**: Ensure `PUBLISH_UI_TOKEN` secret is correctly formatted JSON
+2. **Verify permissions**: Service account must have Artifact Registry Writer role
+3. **Check .npmrc**: Ensure registry URLs and auth settings are correct
+
+### Publishing Failures
+
+1. **Version conflicts**: Check if version already exists in registry
+2. **Scope mismatch**: Ensure package names use `@cspl/` scope
+3. **Build errors**: Run `npm run build` before publishing
+4. **Lerna issues**: Check if packages are properly configured in lerna.json
+
+### Registry Resolution
+
+```bash
+# Check which registry will be used for a package
+npm config get registry                    # Default registry
+npm config get @cspl:registry           # @cspl scoped registry
+```
+
+### Lerna Issues
+
+```bash
+# Check Lerna configuration
+cat lerna.json
+
+# Validate package structure
+npx lerna list
+
+# Check for version conflicts
+npx lerna changed
+```
+
+## 📋 Best Practices
+
+1. **Always use scoped packages** for internal components (`@cspl/component-name`)
+2. **Use Commitizen for all commits** to ensure conventional format
+3. **Test with dry-run** before publishing (`npm publish --dry-run`)
+4. **Follow semantic versioning** for consistent releases
+5. **Use automated workflows** for production publishing
+6. **Keep .npmrc configuration** in version control for consistency
+7. **Let Lerna handle versioning** based on conventional commits
+8. **Check package dependencies** before publishing
+
+## 🔄 Release Workflow
+
+### Standard Release Process
+
+1. **Make changes** with conventional commits
+2. **Create PR** to main branch
+3. **CI validates** and builds packages
+4. **Merge to main** triggers Lerna versioning
+5. **Lerna publishes** packages to appropriate registries
+6. **GitHub releases** are created automatically
+
+### Beta Release Process
+
+1. **Make changes** with conventional commits
+2. **Create PR** to main branch
+3. **Use beta versioning** for testing
+4. **Publish to beta tag** for testing
+5. **Promote to production** when ready
+
+---

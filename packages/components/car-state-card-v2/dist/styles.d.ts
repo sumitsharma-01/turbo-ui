@@ -1,0 +1,16 @@
+export declare const containerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const cardBodyClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const cardContentClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const badgeClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const subtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const separatorClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const mediaWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const ctaWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const infoContainerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const infoItemClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const infoIconWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const infoVerticalDividerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const infoTitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const infoSubtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

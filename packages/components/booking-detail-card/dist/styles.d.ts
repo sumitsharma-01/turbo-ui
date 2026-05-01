@@ -1,0 +1,12 @@
+export declare const cardClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailItemWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const mediaWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const iconWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const iconClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const contentWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const subtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const dividerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const ctaWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const nativeImageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

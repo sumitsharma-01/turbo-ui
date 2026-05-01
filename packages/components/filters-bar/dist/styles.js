@@ -1,0 +1,1 @@
+"use strict";import{cva as a}from"class-variance-authority";const t=a(["flex gap-80 items-center","overflow-x-auto","scroll-smooth scrollbar-none","[&::-webkit-scrollbar]:hidden","w-full"],{variants:{},defaultVariants:{}}),r=a("flex items-center justify-center shrink-0 h-full w-140 rotate-90",{variants:{},defaultVariants:{}});export{r as dividerVariants,t as filtersRowVariants};

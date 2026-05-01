@@ -1,0 +1,1 @@
+{"version":3,"file":"styles.js","sources":["../src/styles.ts"],"sourcesContent":["import { cva } from \"class-variance-authority\";\n\nexport const deckClass = cva(\"flex w-full flex-col gap-80\");\n\nexport const deckItemClass = cva(\"w-full\");\n"],"names":["cva","deckClass","deckItemClass"],"mappings":"cAEOA,MAAA,2BAAA,MAAMC,EAAYD,EAAI,+BAEhBE,EAAgBF,EAAI"}

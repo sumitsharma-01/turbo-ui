@@ -1,0 +1,15 @@
+export declare const outerWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const innerCardClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headerLeftClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const challanIdRowClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const challanLabelClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const challanValueClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const issuedDateClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const addButtonClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const addButtonTextClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const bodyClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const dashedDividerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const priceClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

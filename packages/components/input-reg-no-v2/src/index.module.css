@@ -1,0 +1,8 @@
+/* This component uses CVA (class-variance-authority) with Tailwind CSS classes */
+/* All styling is handled via the CVA variants and className prop */
+/* Add any custom CSS here if needed for component-specific styles */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap");
+
+.fontBarlowCondensed {
+  font-family: "Barlow Condensed", sans-serif;
+}

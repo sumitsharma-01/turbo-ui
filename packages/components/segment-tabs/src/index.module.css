@@ -1,0 +1,6 @@
+/* 
+ * SegmentTabs Component Styles
+ * This component uses CVA (class-variance-authority) with Tailwind CSS classes
+ * All styling is handled via the CVA variants in styles.ts
+ * The slide animation for the indicator is handled with inline styles and CSS transitions
+ */

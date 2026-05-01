@@ -1,0 +1,1 @@
+"use strict";const e="flex flex-col gap-20 w-full overflow-hidden px-120 py-80",l="flex gap-80 items-center w-full",s="text-fs-130 font-semibold text-slate-500 whitespace-nowrap",a="flex-1 h-[0.0625rem] relative overflow-hidden";export{e as containerClass,a as dividerClass,l as headerRowClass,s as headingClass};

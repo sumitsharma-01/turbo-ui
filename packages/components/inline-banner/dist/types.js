@@ -1,0 +1,1 @@
+"use strict";const i={warning:{light:"info-filled",dark:"info-filled"},success:{light:"circle-check-filled",dark:"circle-check-filled"},error:{light:"info-filled",dark:"info-filled"},info:{light:"info-filled",dark:"info-filled"},brand:{light:"info-filled",dark:"info-filled"}};export{i as STATE_ICONS};

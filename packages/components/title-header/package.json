@@ -1,0 +1,43 @@
+{
+  "name": "@cspl/title-header",
+  "version": "0.12.2",
+  "description": "Title header component with back navigation and tabs",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "title-header",
+    "app-header",
+    "header",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/app-bar": "^0.15.1",
+    "@cspl/icon-button": "^0.6.4",
+    "@cspl/link-button": "^0.14.1",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

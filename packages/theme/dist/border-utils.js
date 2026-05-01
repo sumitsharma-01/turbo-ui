@@ -1,0 +1,1 @@
+"use strict";const e={"dashed-top":"relative before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-[0.5px] before:bg-[linear-gradient(to_right,#E2E2E2_50%,transparent_50%)] before:bg-[length:8px_0.5px] before:z-10"};export{e as commonBorderStyles};

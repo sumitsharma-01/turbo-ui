@@ -1,0 +1,43 @@
+{
+  "name": "@cspl/form-builder",
+  "version": "0.1.3",
+  "description": "FormBuilder component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "form-builder",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/button": "^0.5.3",
+    "@cspl/checkbox": "^0.4.2",
+    "@cspl/radio-button": "^0.2.3",
+    "@cspl/text-area": "^0.2.3",
+    "@cspl/text-input": "^0.5.4",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

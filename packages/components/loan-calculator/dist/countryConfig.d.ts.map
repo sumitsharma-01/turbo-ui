@@ -1,0 +1,1 @@
+{"version":3,"file":"countryConfig.d.ts","sourceRoot":"","sources":["../../../../../src/countryConfig.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,eAAe,EAAE,MAAM,SAAS,CAAC;AAExD,eAAO,MAAM,qBAAqB,EAAE,MAAM,CAAC,OAAO,EAAE,eAAe,EAAE,CA2LpE,CAAC;AAEF,eAAO,MAAM,iBAAiB,GAAI,SAAS,OAAO,KAAG,MAOpD,CAAC;AAEF,eAAO,MAAM,gBAAgB,GAAI,SAAS,OAAO,2BAShD,CAAC"}

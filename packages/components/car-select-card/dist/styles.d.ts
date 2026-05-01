@@ -1,0 +1,16 @@
+export declare const cardContainerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const cardContentClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headerLabelClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const containerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const imageContainerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const contentWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const contentClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const subtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const priceWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const discountedPriceClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const originalPriceClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const actionContainerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const imageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

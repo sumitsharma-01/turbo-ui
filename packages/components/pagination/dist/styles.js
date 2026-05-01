@@ -1,0 +1,1 @@
+"use strict";import{cva as a}from"class-variance-authority";const t=a("w-full flex flex-col",{variants:{},defaultVariants:{}}),l=a("w-full",{variants:{},defaultVariants:{}});export{l as itemWrapperClass,t as paginationContainerClass};

@@ -1,0 +1,16 @@
+export declare const containerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const containerDisabledClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const containerEnabledClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const cornerBadgeClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const imageWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const imageDisabledClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const imageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const nativeImageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const deleteButtonClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const contentClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const subtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const priceWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const currentPriceClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const originalPriceClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

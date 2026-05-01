@@ -1,0 +1,45 @@
+{
+  "name": "@cspl/dynamic-tabbed-slider",
+  "version": "0.10.25",
+  "description": "DynamicTabbedSlider component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/index.module.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "dynamic-tabbed-slider",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/button": "^0.5.3",
+    "@cspl/car-card": "^0.14.4",
+    "@cspl/chip": "^0.11.3",
+    "@cspl/line-title": "^0.14.4",
+    "@cspl/slider": "^0.19.4",
+    "@cspl/tag": "^0.7.3",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

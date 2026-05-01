@@ -1,0 +1,9 @@
+/* Ensure video element fills container and has proper object-fit */
+[data-testid="video-banner"] video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}

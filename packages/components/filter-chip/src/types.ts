@@ -1,0 +1,10 @@
+/* istanbul ignore file */
+
+export type FilterChipState = "default" | "selected" | "disabled";
+export type FilterChipTheme = "normal" | "inverse";
+
+export interface FilterChipStyleConfig {
+  selected: boolean;
+  inverse: boolean;
+  disabled: boolean;
+}

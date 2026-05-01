@@ -1,0 +1,15 @@
+export declare const cardContainerClass = "bg-white overflow-hidden";
+export declare const contentClass = "flex flex-col gap-120 px-120 pt-120 pb-120";
+export declare const mainContainerClass = "flex items-start justify-between gap-80";
+export declare const leftSectionClass = "flex flex-col flex-1 gap-60";
+export declare const rightSectionClass = "flex-shrink-0";
+export declare const titleClass = "text-fs-190 font-semibold text-slate-900 line-clamp-2";
+export declare const ratingClass = "flex items-center gap-40 px-40 mt-20";
+export declare const ratingIconClass = "w-160";
+export declare const ratingTextClass = "text-fs-150 font-medium text-slate-900";
+export declare const subtitleClass = "text-fs-130 text-slate-500 line-clamp-2";
+export declare const distanceClass = "text-fs-130 text-slate-500 font-medium line-clamp-1";
+export declare const statusContainerClass = "flex items-center gap-80";
+export declare const statusTextClass = "text-fs-130 text-slate-500 flex items-center gap-80";
+export declare const ctaContainerClass = "flex gap-80";
+//# sourceMappingURL=styles.d.ts.map

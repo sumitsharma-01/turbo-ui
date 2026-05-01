@@ -1,0 +1,1094 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from 'react';
+import { spacing, fontSize, fontWeight, sizes, borderWidth, borderRadius, opacity, colors } from '../../packages/theme/src/tokens';
+import { 
+  designerToTailwindMapping, 
+  tailwindToDesignerMapping,
+  getDesignerToken,
+  getTailwindToken,
+  semanticColorMappings,
+  primitiveColorToTailwindMapping,
+  getSemanticColorMapping,
+  getPrimitiveColorTailwind,
+  getTailwindColorClass,
+} from './token-mapping';
+
+<Meta title="Documentation/Design Tokens" />
+
+# Design Tokens
+
+Design tokens are the design decisions of the system, represented as data. They are the single source of truth for design properties.
+
+## 🎨 Available Tokens
+
+The Turbo UI design system provides design tokens through the `@cspl/theme` package.
+
+## Installation
+
+```bash
+npm install @cspl/theme
+```
+
+## Usage
+
+### JavaScript/TypeScript
+
+```jsx
+import { spacing, fontSize, sizes, borderWidth, borderRadius, opacity } from '@cspl/theme';
+import { semanticColorMappings } from '@cspl/theme/color-tokens';
+
+// Import styles for CSS custom properties
+import '@cspl/theme/styles';
+```
+
+### Token Overview
+
+<div
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+    gap: '1rem',
+    margin: '1rem 0',
+    padding: '1rem',
+    backgroundColor: '#f8fafc',
+    borderRadius: '8px',
+    border: '1px solid #e2e8f0',
+  }}
+>
+  <div>
+    <h4>📏 Spacing</h4>
+    <p>
+      <strong>{Object.keys(spacing).length}</strong> spacing tokens available
+    </p>
+    <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>
+      {Object.keys(spacing).slice(0, 8).join(', ')}{Object.keys(spacing).length > 8 ? ', ...' : ''}
+    </div>
+  </div>
+  <div>
+    <h4>📝 Typography</h4>
+    <p>
+      <strong>{Object.keys(fontSize).length}</strong> font size tokens available
+    </p>
+    <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>
+      {Object.keys(fontSize).slice(0, 8).join(', ')}{Object.keys(fontSize).length > 8 ? ', ...' : ''}
+    </div>
+  </div>
+  <div>
+    <h4>📐 Sizes</h4>
+    <p>
+      <strong>{Object.keys(sizes).length}</strong> size tokens available
+    </p>
+    <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>
+      Width/height values in rem
+    </div>
+  </div>
+  <div>
+    <h4>🔲 Borders</h4>
+    <p>
+      <strong>{Object.keys(borderWidth).length}</strong> border width tokens
+    </p>
+    <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>
+      From hairline to 10 units
+    </div>
+  </div>
+  <div>
+    <h4>🔘 Radius</h4>
+    <p>
+      <strong>{Object.keys(borderRadius).length}</strong> radius tokens
+    </p>
+    <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>
+      From none to full radius
+    </div>
+  </div>
+</div>
+
+---
+
+## 🔍 Interactive Token Explorer
+
+Comprehensive mapping between design tokens and Tailwind classes with search functionality.
+
+export const DesignTokenExplorer = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedToken, setSelectedToken] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('all');
+  
+  // Prepare all token mappings using actual token data and designer mappings
+  const allTokenMappings = [
+    // Font tokens with designer mappings
+    ...Object.entries(designerToTailwindMapping).map(([designerToken, tailwindToken]) => {
+      const fontSizeData = fontSize[tailwindToken];
+      const actualSize = Array.isArray(fontSizeData) ? fontSizeData[0] : (fontSizeData || 'N/A');
+      return {
+        category: 'font',
+        designerToken,
+        tailwindToken: `text-${tailwindToken}`,
+        actualValue: actualSize,
+        cssVar: `--font-size-${tailwindToken}`,
+        searchText: `${designerToken} ${tailwindToken} ${actualSize} font typography`.toLowerCase()
+      };
+    }),
+    
+    // Spacing tokens
+    ...Object.entries(spacing).filter(([key]) => !['xs', 'sm', 'md', 'lg', 'xl'].includes(key)).map(([key, value]) => ({
+      category: 'spacing',
+      designerToken: `lego-spacing-${key}`,
+      tailwindToken: `p-${key}`,
+      actualValue: value,
+      cssVar: `--spacing-${key}`,
+      searchText: `lego-spacing-${key} ${key} ${value} spacing padding margin`.toLowerCase()
+    })),
+    
+    // Size tokens
+    ...Object.entries(sizes).map(([key, value]) => ({
+      category: 'size',
+      designerToken: `lego-size-${key}`,
+      tailwindToken: `w-${key}`,
+      actualValue: value,
+      cssVar: `--size-${key}`,
+      searchText: `lego-size-${key} ${key} ${value} width height size`.toLowerCase()
+    })),
+    
+    // Border width tokens
+    ...Object.entries(borderWidth).map(([key, value]) => ({
+      category: 'border',
+      designerToken: `lego-border-${key}`,
+      tailwindToken: `border-${key}`,
+      actualValue: value,
+      cssVar: `--border-width-${key}`,
+      searchText: `lego-border-${key} ${key} ${value} border width`.toLowerCase()
+    })),
+    
+    // Border radius tokens
+    ...Object.entries(borderRadius).map(([key, value]) => ({
+      category: 'radius',
+      designerToken: `lego-radius-${key}`,
+      tailwindToken: `rounded-${key}`,
+      actualValue: value,
+      cssVar: `--border-radius-${key}`,
+      searchText: `lego-radius-${key} ${key} ${value} radius rounded border`.toLowerCase()
+    })),
+    
+    // Opacity tokens
+    ...Object.entries(opacity).map(([key, value]) => ({
+      category: 'opacity',
+      designerToken: `lego-opacity-${key}`,
+      tailwindToken: `opacity-${key}`,
+      actualValue: value,
+      cssVar: `--opacity-${key}`,
+      searchText: `lego-opacity-${key} ${key} ${value} opacity alpha`.toLowerCase()
+    })),
+  ];
+  
+  const categories = [
+    { key: 'all', label: 'All Tokens', count: allTokenMappings.length },
+    { key: 'font', label: 'Typography', count: allTokenMappings.filter(t => t.category === 'font').length },
+    { key: 'spacing', label: 'Spacing', count: allTokenMappings.filter(t => t.category === 'spacing').length },
+    { key: 'size', label: 'Sizes', count: allTokenMappings.filter(t => t.category === 'size').length },
+    { key: 'border', label: 'Borders', count: allTokenMappings.filter(t => t.category === 'border').length },
+    { key: 'radius', label: 'Radius', count: allTokenMappings.filter(t => t.category === 'radius').length },
+    { key: 'opacity', label: 'Opacity', count: allTokenMappings.filter(t => t.category === 'opacity').length },
+  ];
+  
+  const filteredMappings = allTokenMappings
+    .filter(mapping => activeCategory === 'all' || mapping.category === activeCategory)
+    .filter(mapping => mapping.searchText.includes(searchTerm.toLowerCase()))
+    .sort((a, b) => {
+      // Sort by category first, then by numeric value
+      if (a.category !== b.category) return a.category.localeCompare(b.category);
+      const aNum = parseFloat(a.actualValue);
+      const bNum = parseFloat(b.actualValue);
+      if (!isNaN(aNum) && !isNaN(bNum)) return aNum - bNum;
+      return a.tailwindToken.localeCompare(b.tailwindToken);
+    });
+  
+  const getCategoryIcon = (category) => {
+    const icons = {
+      font: '📝', spacing: '📏', size: '📐', border: '🔲', radius: '🔘', opacity: '👁️'
+    };
+    return icons[category] || '🔧';
+  };
+  
+  const getCategoryColor = (category) => {
+    const colors = {
+      font: '#7c3aed', spacing: '#059669', size: '#dc2626', 
+      border: '#ea580c', radius: '#0891b2', opacity: '#9333ea'
+    };
+    return colors[category] || '#6b7280';
+  };
+  
+  return (
+    <div style={{ margin: '2rem 0' }}>
+      {/* Category Filter */}
+      <div style={{ marginBottom: '1rem' }}>
+        <div style={{ 
+          display: 'flex', 
+          flexWrap: 'wrap', 
+          gap: '0.5rem', 
+          marginBottom: '1rem' 
+        }}>
+          {categories.map(category => (
+            <button
+              key={category.key}
+              onClick={() => setActiveCategory(category.key)}
+              style={{
+                padding: '0.5rem 1rem',
+                fontSize: '0.875rem',
+                border: '1px solid #e2e8f0',
+                borderRadius: '6px',
+                backgroundColor: activeCategory === category.key ? '#3b82f6' : 'white',
+                color: activeCategory === category.key ? 'white' : '#374151',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              {category.label} ({category.count})
+            </button>
+          ))}
+        </div>
+        
+        {/* Search Input */}
+        <input
+          type="text"
+          placeholder="Search tokens... (e.g. 'spacing-160', 'border-1', 'text-base')"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          style={{
+            width: '100%',
+            padding: '0.75rem',
+            fontSize: '1rem',
+            border: '2px solid #e2e8f0',
+            borderRadius: '8px',
+            outline: 'none',
+            transition: 'border-color 0.2s'
+          }}
+          onFocus={(e) => e.target.style.borderColor = '#3b82f6'}
+          onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+        />
+        <div style={{ 
+          fontSize: '0.875rem', 
+          color: '#6b7280', 
+          marginTop: '0.5rem' 
+        }}>
+          {filteredMappings.length} of {allTokenMappings.length} tokens shown
+        </div>
+      </div>
+      
+      {/* Results Table */}
+      <div style={{ 
+        border: '1px solid #e2e8f0', 
+        borderRadius: '8px', 
+        overflow: 'hidden',
+        backgroundColor: '#ffffff'
+      }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ backgroundColor: '#f8fafc' }}>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0',
+                width: '100px'
+              }}>
+                Category
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0'
+              }}>
+                Designer Token
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0'
+              }}>
+                Tailwind Class
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0'
+              }}>
+                Value
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0',
+                width: '150px'
+              }}>
+                Preview
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredMappings.map((mapping, index) => (
+              <tr 
+                key={`${mapping.category}-${mapping.designerToken}`}
+                onClick={() => setSelectedToken(mapping)}
+                style={{ 
+                  cursor: 'pointer',
+                  backgroundColor: selectedToken?.designerToken === mapping.designerToken ? '#eff6ff' : 'transparent',
+                  transition: 'background-color 0.2s'
+                }}
+                onMouseEnter={(e) => {
+                  if (selectedToken?.designerToken !== mapping.designerToken) {
+                    e.target.closest('tr').style.backgroundColor = '#f8fafc';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (selectedToken?.designerToken !== mapping.designerToken) {
+                    e.target.closest('tr').style.backgroundColor = 'transparent';
+                  }
+                }}
+              >
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                }}>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    fontSize: '0.75rem',
+                    fontWeight: '500',
+                    color: getCategoryColor(mapping.category)
+                  }}>
+                    <span>{getCategoryIcon(mapping.category)}</span>
+                    {mapping.category}
+                  </div>
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  fontFamily: 'monospace',
+                  fontSize: '0.875rem',
+                  color: '#7c3aed'
+                }}>
+                  {mapping.designerToken}
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  fontFamily: 'monospace',
+                  fontSize: '0.875rem',
+                  color: '#059669'
+                }}>
+                  {mapping.tailwindToken}
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  fontFamily: 'monospace',
+                  fontSize: '0.875rem',
+                  color: '#dc2626'
+                }}>
+                  {mapping.actualValue}
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredMappings.length - 1 ? '1px solid #f1f5f9' : 'none'
+                }}>
+                  {/* Preview based on token category */}
+                  {mapping.category === 'font' && (
+                    <span style={{ fontSize: mapping.actualValue }}>
+                      Sample Text
+                    </span>
+                  )}
+                  {mapping.category === 'spacing' && (
+                    <div
+                      style={{
+                        width: mapping.actualValue,
+                        height: '20px',
+                        backgroundColor: '#3b82f6',
+                        minWidth: '2px',
+                        maxWidth: '120px',
+                        borderRadius: '2px'
+                      }}
+                    ></div>
+                  )}
+                  {mapping.category === 'size' && (
+                    <div
+                      style={{
+                        width: mapping.actualValue,
+                        height: mapping.actualValue,
+                        backgroundColor: '#10b981',
+                        maxWidth: '60px',
+                        maxHeight: '60px',
+                        minWidth: '8px',
+                        minHeight: '8px',
+                        borderRadius: '4px',
+                        border: '1px solid #e5e7eb'
+                      }}
+                    ></div>
+                  )}
+                  {mapping.category === 'border' && (
+                    <div
+                      style={{
+                        width: '60px',
+                        height: '30px',
+                        border: `${mapping.actualValue} solid #374151`,
+                        borderRadius: '4px',
+                        backgroundColor: '#f9fafb'
+                      }}
+                    ></div>
+                  )}
+                  {mapping.category === 'radius' && (
+                    <div
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        backgroundColor: '#f59e0b',
+                        borderRadius: mapping.actualValue,
+                        border: '1px solid #e5e7eb'
+                      }}
+                    ></div>
+                  )}
+                  {mapping.category === 'opacity' && (
+                    <div style={{ position: 'relative', width: '60px', height: '30px' }}>
+                      <div
+                        style={{
+                          position: 'absolute',
+                          width: '100%',
+                          height: '100%',
+                          backgroundColor: '#e5e7eb',
+                          borderRadius: '4px'
+                        }}
+                      ></div>
+                      <div
+                        style={{
+                          position: 'absolute',
+                          width: '100%',
+                          height: '100%',
+                          backgroundColor: '#3b82f6',
+                          opacity: mapping.actualValue,
+                          borderRadius: '4px'
+                        }}
+                      ></div>
+                    </div>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      
+      {/* Selected Token Details */}
+      {selectedToken && (
+        <div style={{ 
+          marginTop: '2rem', 
+          padding: '1.5rem', 
+          backgroundColor: '#f0f9ff', 
+          border: '1px solid #0ea5e9', 
+          borderRadius: '8px' 
+        }}>
+          <h4 style={{ 
+            margin: '0 0 1rem 0', 
+            color: '#0369a1',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem'
+          }}>
+            {getCategoryIcon(selectedToken.category)} {selectedToken.category.charAt(0).toUpperCase() + selectedToken.category.slice(1)} Token Usage
+          </h4>
+          
+          <div style={{ display: 'grid', gap: '1rem' }}>
+            {/* CSS Custom Property */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                CSS Custom Property:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#1e293b', 
+                color: '#e2e8f0', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace'
+              }}>
+                {selectedToken.category === 'font' ? 'font-size' : 
+                 selectedToken.category === 'spacing' ? 'padding' :
+                 selectedToken.category === 'size' ? 'width' :
+                 selectedToken.category === 'border' ? 'border-width' :
+                 selectedToken.category === 'radius' ? 'border-radius' :
+                 'opacity'}: var({selectedToken.cssVar});
+              </code>
+            </div>
+            
+            {/* Tailwind Usage */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                Tailwind Class:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#1e293b', 
+                color: '#e2e8f0', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace'
+              }}>
+                &lt;div className="{selectedToken.tailwindToken}"&gt;Content&lt;/div&gt;
+              </code>
+            </div>
+            
+            {/* JavaScript Usage */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                JavaScript/React:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#1e293b', 
+                color: '#e2e8f0', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace'
+              }}>
+                import &#123; {selectedToken.category === 'font' ? 'fontSize' :
+                              selectedToken.category === 'spacing' ? 'spacing' :
+                              selectedToken.category === 'size' ? 'sizes' :
+                              selectedToken.category === 'border' ? 'borderWidth' :
+                              selectedToken.category === 'radius' ? 'borderRadius' :
+                              'opacity'} &#125; from '@cspl/theme';<br/>
+                style=&#123;&#123; {selectedToken.category === 'font' ? 'fontSize' :
+                                   selectedToken.category === 'spacing' ? 'padding' :
+                                   selectedToken.category === 'size' ? 'width' :
+                                   selectedToken.category === 'border' ? 'borderWidth' :
+                                   selectedToken.category === 'radius' ? 'borderRadius' :
+                                   'opacity'}: {selectedToken.category === 'font' ? `fontSize['${selectedToken.tailwindToken.replace('text-', '')}'][0]` : 
+                                               `${selectedToken.category === 'spacing' ? 'spacing' :
+                                                 selectedToken.category === 'size' ? 'sizes' :
+                                                 selectedToken.category === 'border' ? 'borderWidth' :
+                                                 selectedToken.category === 'radius' ? 'borderRadius' :
+                                                 'opacity'}['${selectedToken.tailwindToken.split('-').pop()}']`} &#125;&#125;
+              </code>
+            </div>
+            
+            {/* Designer Reference */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                Designer Token Reference:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#7c2d12', 
+                color: '#fed7aa', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace'
+              }}>
+                {selectedToken.designerToken} → {selectedToken.actualValue}
+              </code>
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {filteredMappings.length === 0 && searchTerm && (
+        <div style={{ 
+          textAlign: 'center', 
+          padding: '2rem', 
+          color: '#6b7280',
+          backgroundColor: '#f9fafb',
+          borderRadius: '8px',
+          border: '1px dashed #d1d5db'
+        }}>
+          <p>No tokens found matching "{searchTerm}"</p>
+          <p style={{ fontSize: '0.875rem' }}>
+            Try searching for: token names, sizes, or Tailwind classes
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+<DesignTokenExplorer />
+
+---
+
+## 🎨 Color Token Mapping
+
+Comprehensive color system mapping from design tokens (primitive.json and semantic.json) to Tailwind CSS classes.
+
+export const ColorTokenExplorer = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedColor, setSelectedColor] = useState(null);
+  const [activeColorCategory, setActiveColorCategory] = useState('primitive');
+  
+  // Prepare primitive color mappings
+  const primitiveColorMappings = Object.entries(colors)
+    .filter(([key]) => !key.includes('xs') && !key.includes('sm') && !key.includes('md') && !key.includes('lg') && !key.includes('xl'))
+    .map(([key, value]) => {
+      const [colorFamily, shade] = key.includes('-') ? key.split('-') : [key, ''];
+      return {
+        category: 'primitive',
+        designerToken: `lego-color-primitive-${key}`,
+        tailwindToken: `bg-${key}`,
+        colorFamily,
+        shade: shade || 'base',
+        actualValue: value,
+        cssVar: `--color-${key}`,
+        searchText: `lego-color-primitive-${key} ${key} ${colorFamily} ${shade} ${value} primitive color`.toLowerCase()
+      };
+    });
+  
+  // Prepare semantic color mappings
+  const semanticColorMappingsArray = Object.entries(semanticColorMappings).map(([semanticToken, mapping]) => {
+    const colorValue = colors[mapping.tailwind.replace(/^(bg-|text-|border-)/, '')] || mapping.primitive;
+    const category = semanticToken.includes('feedback') ? 'feedback' :
+                    semanticToken.includes('text') ? 'text' :
+                    semanticToken.includes('icon') ? 'icon' :
+                    semanticToken.includes('surface') ? 'surface' : 'semantic';
+    console.log(semanticToken, category);
+    return {
+      category: 'semantic',
+      subcategory: category,
+      designerToken: semanticToken,
+      tailwindToken: mapping.tailwind,
+      primitiveReference: mapping.primitive,
+      actualValue: colorValue || 'N/A',
+      cssVar: `--color-semantic-${semanticToken.replace(/^lego-color-/, '')}`,
+      searchText: `${semanticToken} ${mapping.tailwind} ${mapping.primitive} ${category} semantic`.toLowerCase()
+    };
+  });
+
+  
+  const allColorMappings = [...primitiveColorMappings, ...semanticColorMappingsArray];
+  
+  const colorCategories = [
+    { key: 'all', label: 'All Colors', count: allColorMappings.length },
+    { key: 'primitive', label: 'Primitive Colors', count: primitiveColorMappings.length },
+    { key: 'semantic', label: 'Semantic Colors', count: semanticColorMappingsArray.length },
+    { key: 'surface', label: 'Surface', count: semanticColorMappingsArray.filter(c => c.subcategory === 'surface').length },
+    { key: 'text', label: 'Text', count: semanticColorMappingsArray.filter(c => c.subcategory === 'text').length },
+    { key: 'icon', label: 'Icon', count: semanticColorMappingsArray.filter(c => c.subcategory === 'icon').length },
+    { key: 'feedback', label: 'Feedback', count: semanticColorMappingsArray.filter(c => c.subcategory === 'feedback').length },
+  ];
+  
+  const filteredColorMappings = allColorMappings
+    .filter(mapping => {
+      if (activeColorCategory === 'primitive') return mapping.category === 'primitive';
+      if (activeColorCategory === 'semantic') return mapping.category === 'semantic';
+      if (['surface', 'text', 'icon', 'feedback'].includes(activeColorCategory)) {
+        return mapping.subcategory === activeColorCategory;
+      }
+      return true;
+    })
+    .filter(mapping => mapping.searchText.includes(searchTerm.toLowerCase()))
+    .sort((a, b) => {
+      if (a.category !== b.category) return a.category.localeCompare(b.category);
+      return a.designerToken.localeCompare(b.designerToken);
+    });
+  
+  const getCategoryIcon = (category, subcategory) => {
+    if (category === 'primitive') return '🎨';
+    const icons = {
+      surface: '🔳', text: '📝', icon: '🔴', feedback: '💬'
+    };
+    return icons[subcategory] || '🎯';
+  };
+  
+  const getCategoryColor = (category, subcategory) => {
+    if (category === 'primitive') return '#8b5cf6';
+    const colors = {
+      surface: '#06b6d4', text: '#059669', icon: '#dc2626', feedback: '#f59e0b'
+    };
+    return colors[subcategory] || '#6b7280';
+  };
+  
+  const getColorPreview = (value, tailwindClass) => {
+    // Try to extract background color for preview
+    if (typeof value === 'string' && (value.startsWith('#') || value.startsWith('rgba'))) {
+      return (
+        <div
+          style={{
+            width: '40px',
+            height: '40px',
+            backgroundColor: value,
+            border: '1px solid #e5e7eb',
+            borderRadius: '4px',
+            boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+          }}
+          title={value}
+        ></div>
+      );
+    }
+    
+    // Fallback preview
+    return (
+      <div
+        style={{
+          width: '40px',
+          height: '40px',
+          background: 'linear-gradient(45deg, #f3f4f6 25%, transparent 25%, transparent 75%, #f3f4f6 75%), linear-gradient(45deg, #f3f4f6 25%, transparent 25%, transparent 75%, #f3f4f6 75%)',
+          backgroundSize: '8px 8px',
+          backgroundPosition: '0 0, 4px 4px',
+          border: '1px solid #e5e7eb',
+          borderRadius: '4px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '0.75rem',
+          color: '#6b7280'
+        }}
+        title="Color value unavailable"
+      >
+        ?
+      </div>
+    );
+  };
+  
+  return (
+    <div style={{ margin: '2rem 0' }}>
+      {/* Color Category Filter */}
+      <div style={{ marginBottom: '1rem' }}>
+        <div style={{ 
+          display: 'flex', 
+          flexWrap: 'wrap', 
+          gap: '0.5rem', 
+          marginBottom: '1rem' 
+        }}>
+          {colorCategories.map(category => (
+            <button
+              key={category.key}
+              onClick={() => setActiveColorCategory(category.key)}
+              style={{
+                padding: '0.5rem 1rem',
+                fontSize: '0.875rem',
+                border: '1px solid #e2e8f0',
+                borderRadius: '6px',
+                backgroundColor: activeColorCategory === category.key ? '#8b5cf6' : 'white',
+                color: activeColorCategory === category.key ? 'white' : '#374151',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              {category.label} ({category.count})
+            </button>
+          ))}
+        </div>
+        
+        {/* Color Search Input */}
+        <input
+          type="text"
+          placeholder="Search colors... (e.g. 'brand-blue', 'surface-primary', 'feedback-error')"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          style={{
+            width: '100%',
+            padding: '0.75rem',
+            fontSize: '1rem',
+            border: '2px solid #e2e8f0',
+            borderRadius: '8px',
+            outline: 'none',
+            transition: 'border-color 0.2s'
+          }}
+          onFocus={(e) => e.target.style.borderColor = '#8b5cf6'}
+          onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+        />
+        <div style={{ 
+          fontSize: '0.875rem', 
+          color: '#6b7280', 
+          marginTop: '0.5rem' 
+        }}>
+          {filteredColorMappings.length} of {allColorMappings.length} colors shown
+        </div>
+      </div>
+      
+      {/* Color Results Table */}
+      <div style={{ 
+        border: '1px solid #e2e8f0', 
+        borderRadius: '8px', 
+        overflow: 'hidden',
+        backgroundColor: '#ffffff'
+      }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ backgroundColor: '#fafafa' }}>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0',
+                width: '80px'
+              }}>
+                Preview
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0',
+                width: '100px'
+              }}>
+                Type
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0'
+              }}>
+                Designer Token
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0'
+              }}>
+                Tailwind Class
+              </th>
+              <th style={{ 
+                padding: '1rem', 
+                textAlign: 'left', 
+                fontWeight: '600',
+                borderBottom: '1px solid #e2e8f0'
+              }}>
+                Value / Reference
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredColorMappings.map((mapping, index) => (
+              <tr 
+                key={`${mapping.category}-${mapping.designerToken}`}
+                onClick={() => setSelectedColor(mapping)}
+                style={{ 
+                  cursor: 'pointer',
+                  backgroundColor: selectedColor?.designerToken === mapping.designerToken ? '#f3f4f6' : 'transparent',
+                  transition: 'background-color 0.2s'
+                }}
+                onMouseEnter={(e) => {
+                  if (selectedColor?.designerToken !== mapping.designerToken) {
+                    e.target.closest('tr').style.backgroundColor = '#fafafa';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (selectedColor?.designerToken !== mapping.designerToken) {
+                    e.target.closest('tr').style.backgroundColor = 'transparent';
+                  }
+                }}
+              >
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredColorMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                }}>
+                  {getColorPreview(mapping.actualValue, mapping.tailwindToken)}
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredColorMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                }}>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    fontSize: '0.75rem',
+                    fontWeight: '500',
+                    color: getCategoryColor(mapping.category, mapping.subcategory)
+                  }}>
+                    <span>{getCategoryIcon(mapping.category, mapping.subcategory)}</span>
+                    {mapping.category === 'semantic' ? mapping.subcategory : mapping.category}
+                  </div>
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredColorMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  fontFamily: 'monospace',
+                  fontSize: '0.875rem',
+                  color: '#7c3aed',
+                  maxWidth: '300px',
+                  wordBreak: 'break-all'
+                }}>
+                  {mapping.designerToken}
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredColorMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  fontFamily: 'monospace',
+                  fontSize: '0.875rem',
+                  color: '#059669'
+                }}>
+                  {mapping.tailwindToken}
+                </td>
+                <td style={{ 
+                  padding: '1rem', 
+                  borderBottom: index < filteredColorMappings.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  fontFamily: 'monospace',
+                  fontSize: '0.875rem',
+                  color: '#dc2626'
+                }}>
+                  <div>
+                    <div>{mapping.actualValue}</div>
+                    {mapping.primitiveReference && (
+                      <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.25rem' }}>
+                        ↳ {mapping.primitiveReference}
+                      </div>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      
+      {/* Selected Color Details */}
+      {selectedColor && (
+        <div style={{ 
+          marginTop: '2rem', 
+          padding: '1.5rem', 
+          backgroundColor: '#faf5ff', 
+          border: '1px solid #8b5cf6', 
+          borderRadius: '8px' 
+        }}>
+          <h4 style={{ 
+            margin: '0 0 1rem 0', 
+            color: '#7c3aed',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem'
+          }}>
+            {getCategoryIcon(selectedColor.category, selectedColor.subcategory)} Color Token Usage
+          </h4>
+          
+          <div style={{ display: 'grid', gap: '1rem' }}>
+            {/* Color Preview */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                Color Preview:
+              </h5>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                {getColorPreview(selectedColor.actualValue, selectedColor.tailwindToken)}
+                <div>
+                  <div style={{ fontFamily: 'monospace', fontWeight: '600' }}>{selectedColor.actualValue}</div>
+                  {selectedColor.primitiveReference && (
+                    <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>
+                      References: {selectedColor.primitiveReference}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+            
+            {/* Tailwind Usage */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                Tailwind Usage:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#1e293b', 
+                color: '#e2e8f0', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace'
+              }}>
+                &lt;div className="{selectedColor.tailwindToken}"&gt;Content&lt;/div&gt;
+              </code>
+            </div>
+            
+            {/* CSS Custom Property */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                CSS Custom Property:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#1e293b', 
+                color: '#e2e8f0', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace'
+              }}>
+                {selectedColor.tailwindToken.startsWith('bg-') ? 'background-color' :
+                 selectedColor.tailwindToken.startsWith('text-') ? 'color' :
+                 selectedColor.tailwindToken.startsWith('border-') ? 'border-color' :
+                 'color'}: var({selectedColor.cssVar});
+              </code>
+            </div>
+            
+            {/* JavaScript Usage */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                JavaScript/React:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#1e293b', 
+                color: '#e2e8f0', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace'
+              }}>
+                import &#123; colors &#125; from '@cspl/theme';<br/>
+                style=&#123;&#123; {selectedColor.tailwindToken.startsWith('bg-') ? 'backgroundColor' :
+                                   selectedColor.tailwindToken.startsWith('text-') ? 'color' :
+                                   selectedColor.tailwindToken.startsWith('border-') ? 'borderColor' :
+                                   'color'}: colors['{selectedColor.tailwindToken.replace(/^(bg-|text-|border-)/, '')}'] &#125;&#125;
+              </code>
+            </div>
+            
+            {/* Designer Reference */}
+            <div>
+              <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '0.875rem', fontWeight: '600' }}>
+                Designer Token Reference:
+              </h5>
+              <code style={{ 
+                display: 'block', 
+                padding: '0.75rem', 
+                backgroundColor: '#7c2d12', 
+                color: '#fed7aa', 
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontFamily: 'monospace',
+                wordBreak: 'break-all'
+              }}>
+                {selectedColor.designerToken}
+                {selectedColor.category === 'semantic' && selectedColor.primitiveReference && (
+                  <><br/>↳ Maps to: {selectedColor.primitiveReference}</>
+                )}
+              </code>
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {filteredColorMappings.length === 0 && searchTerm && (
+        <div style={{ 
+          textAlign: 'center', 
+          padding: '2rem', 
+          color: '#6b7280',
+          backgroundColor: '#f9fafb',
+          borderRadius: '8px',
+          border: '1px dashed #d1d5db'
+        }}>
+          <p>No colors found matching "{searchTerm}"</p>
+          <p style={{ fontSize: '0.875rem' }}>
+            Try searching for: color names, semantic tokens, or Tailwind classes
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+<ColorTokenExplorer />

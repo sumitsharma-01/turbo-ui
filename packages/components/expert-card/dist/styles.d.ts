@@ -1,0 +1,16 @@
+export declare const containerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const leftImageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const rightImageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const contentClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const subtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailDividerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailItemTitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailItemSubtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailItemClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailItemLeftIconClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const ctaWrapperClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const rightBadgeClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

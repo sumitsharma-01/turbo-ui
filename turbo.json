@@ -1,0 +1,25 @@
+{
+  "pipeline": {
+    "build": {
+      "outputs": ["dist/**", "packages/**/dist/**"]
+    },
+    "dev": {
+      "cache": false
+    },
+    "lint": {
+      "cache": false
+    },
+    "lint:fix": {
+      "cache": false
+    },
+    "type-check": {},
+    "test": {},
+    "test:coverage": {
+      "outputs": ["coverage/**"]
+    },
+    "format": {
+      "cache": false
+    },
+    "format:check": {}
+  }
+}

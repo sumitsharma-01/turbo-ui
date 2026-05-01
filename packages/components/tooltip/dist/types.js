@@ -1,0 +1,1 @@
+"use strict";import"react";var t=(o=>(o.Top="top",o.Bottom="bottom",o.Left="left",o.Right="right",o))(t||{}),e=(o=>(o.Left="left",o.Center="center",o.Right="right",o.Top="top",o.Bottom="bottom",o))(e||{});export{e as TooltipAlignment,t as TooltipDirection};

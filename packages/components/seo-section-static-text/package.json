@@ -1,0 +1,45 @@
+{
+  "name": "@cspl/seo-section-static-text",
+  "version": "0.13.4",
+  "description": "SEO section static text component for displaying HTML content with collapsible functionality",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "clean": "rimraf dist"
+  },
+  "keywords": [
+    "react",
+    "component",
+    "seo",
+    "static-text",
+    "collapsible"
+  ],
+  "author": "CSPL",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/link-button": "^0.14.1",
+    "@cspl/theme": "^0.42.1",
+    "@tailwindcss/typography": "^0.5.16",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.4",
+    "@testing-library/react": "^14.1.2",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17"
+  }
+}

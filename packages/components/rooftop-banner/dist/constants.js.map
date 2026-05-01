@@ -1,0 +1,1 @@
+{"version":3,"file":"constants.js","sources":["../src/constants.ts"],"sourcesContent":["export const LOCATION_LAYOUT = {\n  SINGLE_ROW: \"single-row\",\n  TWO_ROW: \"two-row\",\n} as const;\n"],"names":["LOCATION_LAYOUT","SINGLE_ROW","TWO_ROW"],"mappings":"AAAO,MAAMA,EAAkB,CAC7BC,WAAY,aACZC,QAAS"}

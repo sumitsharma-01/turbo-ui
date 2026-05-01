@@ -1,0 +1,1 @@
+"use strict";import{cva as t}from"class-variance-authority";const r=t("flex items-center justify-center shrink-0 h-full w-140 rotate-90",{variants:{},defaultVariants:{}});export{r as dividerVariants};

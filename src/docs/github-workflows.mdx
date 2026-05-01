@@ -1,0 +1,443 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/GitHub Workflows" />
+
+# GitHub Workflows Guide
+
+Complete CI/CD automation for the Turbo UI design system using Lerna for centralized package management.
+
+## 🚀 Available Workflows
+
+### 1. **Main CI** (`.github/workflows/main-ci.yml`)
+
+**Trigger:** Pull requests and pushes to main branches  
+**Purpose:** Quality checks, validation, and orchestration
+
+**Features:**
+
+- ✅ Format, lint, type-check, and test validation
+- 🧩 Automatic package change detection with Lerna
+- 📝 PR comments with build status and package hints
+- 🏗️ Full project build validation
+- 📊 Code coverage reporting and validation
+- 🔄 Branch synchronization checks
+- 🛡️ Branch protection enforcement
+- 🧪 Test coverage threshold validation
+
+**Automatic Actions:**
+
+- Runs on every PR and main branch push
+- Comments on PRs with package management tips
+- Validates Lerna package structure
+- Ensures branch sync and conflict detection
+
+---
+
+### 2. **Branch Protection** (`.github/workflows/branch-protection.yml`)
+
+**Trigger:** Pull requests  
+**Purpose:** Enforce repository guidelines and quality standards
+
+**Features:**
+
+- 📋 Conventional commit validation
+- 🧪 Test execution and validation
+- 🔍 Code quality checks (linting, formatting)
+- 📊 TypeScript type checking
+- 🏗️ Build validation
+- 📝 Documentation generation
+
+**Quality Gates:**
+
+- Enforces conventional commit format
+- Validates code quality standards
+- Ensures all tests pass
+- Verifies build integrity
+
+---
+
+### 3. **Branch Sync Check** (`.github/workflows/branch-sync-check.yml`)
+
+**Trigger:** Pull requests  
+**Purpose:** Prevent merge conflicts and ensure branch synchronization
+
+**Features:**
+
+- 🔄 Checks if branch is up-to-date with target
+- ⚠️ Detects potential merge conflicts
+- 📊 Generates detailed sync reports
+- 🚫 Prevents outdated branch merges
+- 📈 Calculates behind/ahead counts
+
+**Sync Validation:**
+
+- Ensures branches are synchronized
+- Performs dry-run merge tests
+- Reports detailed sync status
+- Prevents merge conflicts
+
+---
+
+### 4. **Components Build** (`.github/workflows/components-build.yml`)
+
+**Trigger:** Changes to packages or manual dispatch  
+**Purpose:** Build and test individual packages
+
+**Features:**
+
+- 🔍 Detects which packages changed using Lerna
+- 🏗️ Builds only affected packages
+- 🧪 Tests changed packages individually
+- 📊 Package-specific coverage reports
+- 💬 PR comments with build status
+- 🚀 Automated releases with Lerna
+
+**Smart Detection:**
+
+- Package changes: builds affected packages
+- Script changes: builds all packages
+- Parallel builds for efficiency
+- Lerna-based dependency resolution
+
+---
+
+### 5. **Test Coverage Validation** (`.github/workflows/test-coverage-validation.yml`)
+
+**Trigger:** After quality checks pass  
+**Purpose:** Ensure test coverage meets minimum requirements
+
+**Features:**
+
+- 📊 Configurable coverage threshold via `.github/coverage-config.json`
+- 🎯 Validates statements, branches, functions, and lines coverage
+- 🚫 Excludes theme package from calculations
+- 🚨 Blocks builds if coverage is insufficient
+
+**Coverage Validation:**
+
+- Runs after quality checks pass
+- Calculates average coverage across all packages (excluding theme)
+- Fails if any metric is below threshold
+- Provides detailed coverage reports with package-specific failures
+- Shows which packages are failing and their specific metrics
+- Integrates with main CI pipeline
+
+**Configuration:**
+
+```json
+{
+  "testCoverage": {
+    "threshold": 75,
+    "excludePackages": ["@cspl/theme"],
+    "metrics": ["statements", "branches", "functions", "lines"]
+  }
+}
+```
+
+**Enhanced Failure Reporting:**
+
+When coverage validation fails, the pipeline provides detailed information:
+
+1. **📊 Overall Coverage Issues**: Shows which metrics are below threshold
+2. **📦 Package-Specific Issues**: Lists each failing package with:
+   - Package name and test count
+   - Specific failing metrics and their values
+   - Clear identification of what needs improvement
+3. **💡 Recommendations**: Actionable suggestions for improving coverage
+
+**Example Output:**
+
+```
+❌ Coverage validation failed:
+
+📊 Overall Coverage Issues:
+   - Functions (50.00% < 75%)
+
+📦 Package-Specific Issues:
+
+   🚨 @cspl/button (Tests: 2)
+      - Functions: 50.00%
+
+💡 Recommendations:
+   - Add more test cases to improve coverage
+   - Focus on packages with low coverage metrics
+   - Consider adding edge case tests
+```
+
+---
+
+### 5. **Component Utils** (`.github/workflows/component-utils.yml`)
+
+**Trigger:** Manual dispatch  
+**Purpose:** Individual package operations
+
+**Manual Operations:**
+
+```bash
+# Available operations:
+- create-component  # Create a new component package
+- build-component   # Build a specific package
+- test-component    # Test a specific package
+- release-beta      # Create beta release
+- release-auto      # Full automated release
+```
+
+**Features:**
+
+- 🎯 Target individual packages
+- 🔄 Dry run support for testing
+- 📦 NPM package deployment
+- 🏷️ GitHub release creation
+- 📝 Automatic commit comments
+
+**Usage:**
+
+1. Go to **Actions > Component Utils**
+2. Click **Run workflow**
+3. Select package, operation, and options
+
+---
+
+## 🔄 Workflow Orchestration
+
+### Main CI Pipeline
+
+The main CI pipeline orchestrates all other workflows:
+
+```yaml
+# Main CI triggers these workflows in sequence:
+1. Branch Protection (quality checks)
+2. Branch Sync Check (conflict prevention)
+3. Quality Checks (validation)
+4. PR Checks (final validation)
+```
+
+### Branch Protection Rules
+
+Configure in GitHub Settings > Branches:
+
+- **Require status checks**: "Branch Protection", "Branch Sync Check"
+- **Require branches to be up to date**
+- **Restrict pushes to matching branches**
+
+---
+
+## 🚀 Development Workflow
+
+### 1. **Creating a new component:**
+
+```bash
+# Local only
+npm run create:component my-component
+```
+
+### 2. **Working on existing component:**
+
+```bash
+# Local development
+npm run build:component button
+npm run test:component button --watch
+```
+
+### 3. **Testing changes:**
+
+- Create PR → **Main CI Pipeline** automatically runs
+- All workflows execute in proper order
+- Changed packages auto-detected and built
+
+### 4. **Release Workflow:**
+
+```bash
+# 1. Make changes using Commitizen (REQUIRED)
+npm run commit
+# Follow interactive prompts to create conventional commits
+
+# 2. Create PR to main branch
+# 3. Main CI Pipeline automatically:
+#    - Validates code quality
+#    - Checks branch synchronization
+#    - Builds and tests packages
+#    - Lerna handles versioning and publishing
+
+# 4. Merge to main triggers:
+#    - Automatic version bumping (conventional commits)
+#    - Package publishing to npm
+#    - GitHub release creation
+#    - Storybook deployment
+```
+
+---
+
+## 📦 Package Management with Lerna
+
+### Version Management
+
+```bash
+# Check package status
+npm run packages
+npm run packages:changed
+npm run packages:graph
+
+# Version commands
+npm run version              # Auto-detect from conventional commits
+npm run version:patch        # Force patch bump
+npm run version:minor        # Force minor bump
+npm run version:major        # Force major bump
+npm run version:beta         # Create beta version
+```
+
+### Publishing
+
+```bash
+# Publishing commands
+npm run publish              # Publish to latest
+npm run publish:beta         # Publish to beta tag
+
+# Complete workflows
+npm run release              # Build + Version + Publish
+npm run release:beta         # Build + Beta Version + Publish Beta
+npm run release:auto         # Full automated release
+```
+
+### Conventional Commits with Commitizen
+
+Version bumps are automatically determined by commit messages. **All commits must use Commitizen**:
+
+```bash
+# Interactive commit creation (REQUIRED)
+npm run commit
+
+# This will guide you through creating conventional commits:
+# - Minor version (0.8.3 → 0.9.0): feat: add new button variant
+# - Patch version (0.8.3 → 0.8.4): fix: resolve button alignment
+# - Major version (0.8.3 → 1.0.0): feat!: redesign button API
+# - No version bump: docs: update README
+```
+
+---
+
+## 🔧 Configuration
+
+### Required Secrets
+
+```bash
+# Google Artifact Registry access
+PUBLISH_UI_TOKEN=your-google-service-account-json-key
+
+# Personal Access Token for auto-merge workflow
+PAT_TOKEN=your-personal-access-token-with-repo-permissions
+
+# GitHub (automatic)
+GITHUB_TOKEN=automatically-provided
+```
+
+### GitHub Pages Setup
+
+To enable Storybook deployment to GitHub Pages:
+
+1. **Repository Settings**:
+
+   - Go to **Settings** → **Pages**
+   - Set **Source** to "GitHub Actions"
+   - Save the settings
+
+2. **Deployment URL**: After setup, Storybook will be available at:
+
+   ```
+   https://cars24.github.io/turbo-ui/
+   ```
+
+3. **Manual Deployment**: You can manually trigger deployment via:
+   - Actions > Deploy Storybook to GitHub Pages > Run workflow
+
+### Environment Support
+
+| Environment  | NPM Tag  | GitHub Release | Use Case            | Branch Flow    |
+| ------------ | -------- | -------------- | ------------------- | -------------- |
+| `production` | `latest` | Release        | Production releases | Main → Master  |
+| `beta`       | `beta`   | Pre-release    | Beta testing        | Feature → Main |
+
+---
+
+## 📊 Workflow Matrix
+
+| Workflow          | Manual | Auto | Package-Level | Full-Project | Deployment |
+| ----------------- | ------ | ---- | ------------- | ------------ | ---------- |
+| Main CI           | ❌     | ✅   | ✅            | ✅           | ❌         |
+| Branch Protection | ❌     | ✅   | ✅            | ✅           | ❌         |
+| Branch Sync Check | ❌     | ✅   | ❌            | ✅           | ❌         |
+| Components Build  | ❌     | ✅   | ✅            | ❌           | ✅         |
+| Component Utils   | ✅     | ❌   | ✅            | ✅           | ❌         |
+
+---
+
+## 🚨 Troubleshooting
+
+### Common Issues
+
+1. **NPM publish fails:**
+
+   - Check `PUBLISH_UI_TOKEN` secret
+   - Verify package doesn't already exist
+   - Check npm registry permissions
+
+2. **Version detection not working:**
+
+   - Check conventional commit message format
+   - Verify git tags are properly created
+   - Run `npm run packages:changed` to debug
+
+3. **Package build fails:**
+
+   - Run local build first: `npm run build:component <package>`
+   - Check package TypeScript/CSS syntax
+
+4. **GitHub release creation fails:**
+
+   - Usually means release already exists
+   - Check existing releases and tags
+
+5. **Branch sync check fails:**
+   - Update your branch with latest changes
+   - Resolve any merge conflicts
+   - Ensure branch is up-to-date with target
+
+### Debug Steps
+
+1. **Check workflow logs** in Actions tab
+2. **Run local equivalent:**
+   ```bash
+   npm run build:component <package>
+   npm run test:component <package>
+   npm run packages:changed
+   npm run release:beta  # For beta releases
+   ```
+3. **Validate configuration:**
+   ```bash
+   npm run validate
+   npm run packages
+   ```
+
+---
+
+## 🎉 Summary
+
+The GitHub workflows provide a complete CI/CD system for:
+
+- ✅ **Quality assurance** (Main CI, Branch Protection)
+- 🔄 **Conflict prevention** (Branch Sync Check)
+- 🧪 **Package-level operations** (Components Build)
+- 🚀 **Individual operations** (Component Utils)
+- 📦 **Automated releases** (Lerna-based)
+
+**Key Benefits:**
+
+- 🎯 Package-level granularity with Lerna
+- 🔄 Branch synchronization and conflict prevention
+- 🤖 Automatic change detection
+- 🔄 Flexible manual controls
+- 📊 Comprehensive reporting
+- 🌍 Multi-environment support
+- 📝 Conventional commit-based versioning
+
+---

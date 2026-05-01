@@ -1,0 +1,32 @@
+{
+  "name": "@cspl/common-code-test",
+  "version": "0.1.0",
+  "description": "Pure TypeScript utilities for React and React Native - platform-agnostic common utilities",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "utilities",
+    "typescript",
+    "react",
+    "react-native",
+    "platform-agnostic",
+    "common",
+    "helpers",
+    "validation",
+    "formatting"
+  ]
+}

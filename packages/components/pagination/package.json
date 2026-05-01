@@ -1,0 +1,45 @@
+{
+  "name": "@cspl/pagination",
+  "version": "0.7.48",
+  "description": "Pagination component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "pagination",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/observer": "^0.2.3",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@cspl/car-card-v2": "^0.35.13",
+    "@cspl/footer-v2": "^0.14.4",
+    "@cspl/full-bleed-banner": "^0.13.1",
+    "@cspl/rotating-carousel": "^0.6.5"
+  }
+}

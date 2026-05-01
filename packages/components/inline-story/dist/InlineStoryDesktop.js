@@ -1,0 +1,1 @@
+"use strict";import"react/jsx-runtime";import"react";import{I as t}from"./chunks/InlineStoryDesktop-CJegbB5l.js";import"@cspl/navigation-arrow";import"@cspl/button";import"@cspl/pagination-dots";export{t as default};

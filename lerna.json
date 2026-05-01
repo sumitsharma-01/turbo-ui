@@ -1,0 +1,62 @@
+{
+  "packages": ["packages/components/*", "packages/theme"],
+  "version": "independent",
+  "npmClient": "npm",
+  "command": {
+    "version": {
+      "allowBranch": ["feature/*", "develop", "beta", "rc", "fix/*"],
+      "conventionalCommits": true,
+      "ignoreChanges": [
+        "**/*.test.{js,ts,tsx}",
+        "**/*.stories.{js,ts,tsx}",
+        "**/README.md",
+        "**/CHANGELOG.md",
+        "src/docs/changelog-data.js",
+        "src/docs/changelog-data.json"
+      ],
+      "yes": true,
+      "createRelease": false,
+      "changelog": true,
+      "changelogPreset": "angular",
+      "message": "chore(release): publish %s",
+      "includeMergedTags": true,
+      "forcePublish": false,
+      "distTag": "latest",
+      "includeDependents": true,
+      "includeDependencies": false,
+      "forceConventional": true,
+      "push": false,
+      "gitTagVersion": true
+    },
+    "publish": {
+      "conventionalCommits": true,
+      "yes": true,
+      "createRelease": false,
+      "distTag": "latest",
+      "message": "chore(release): publish %s",
+      "registry": "https://asia-south1-npm.pkg.dev/bikes-272910/turbo-ui/",
+      "access": "restricted",
+      "includeDependents": true,
+      "includeDependencies": false,
+      "forceConventional": true
+    },
+    "run": {
+      "stream": true,
+      "parallel": true,
+      "includeDependents": true,
+      "includeDependencies": false
+    },
+    "exec": {
+      "stream": true,
+      "parallel": true,
+      "includeDependents": true,
+      "includeDependencies": false
+    }
+  },
+  "changelog": {
+    "preset": "angular",
+    "releaseType": "independent",
+    "includeMergedTags": true,
+    "changelogFile": "CHANGELOG.md"
+  }
+}

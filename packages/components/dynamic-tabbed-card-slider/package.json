@@ -1,0 +1,54 @@
+{
+  "name": "@cspl/dynamic-tabbed-card-slider",
+  "version": "0.10.15",
+  "description": "DynamicTabbedCardSlider component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/index.module.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "dynamic-tabbed-card-slider",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/blog-card": "^0.7.5",
+    "@cspl/button": "^0.5.3",
+    "@cspl/car-card": "^0.14.4",
+    "@cspl/car-card-v3": "^0.1.26",
+    "@cspl/car-card-v4": "^0.3.23",
+    "@cspl/chip": "^0.11.3",
+    "@cspl/feedback-card": "^0.10.4",
+    "@cspl/line-title": "^0.14.4",
+    "@cspl/showroom-card": "^0.10.4",
+    "@cspl/slider": "^0.19.4",
+    "@cspl/tag": "^0.7.3",
+    "@cspl/testimonial": "^0.13.5",
+    "@cspl/theme": "^0.42.1",
+    "@cspl/video-card": "^0.6.3",
+    "@cspl/video-player": "^0.7.56",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

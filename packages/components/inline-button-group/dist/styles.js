@@ -1,0 +1,1 @@
+"use strict";import{cva as e}from"class-variance-authority";const t=e("flex p-120 rounded-2xl bg-white-500"),s=e("flex flex-col gap-40 items-center justify-center"),a=e("text-fs-110 font-medium ");export{s as buttonItemClass,a as labelClass,t as wrapperClass};

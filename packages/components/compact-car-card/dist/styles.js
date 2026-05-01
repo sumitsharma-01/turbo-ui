@@ -1,0 +1,1 @@
+"use strict";import{cva as e}from"class-variance-authority";const r=e("block flex flex-col relative rounded-2xl overflow-hidden border-hairline border-solid border-slate-200 h-[15.625rem] w-[14.625rem]",{variants:{theme:{light:"bg-white-500",dark:"bg-neutral-800"}},defaultVariants:{theme:"light"}});export{r as cardClass};

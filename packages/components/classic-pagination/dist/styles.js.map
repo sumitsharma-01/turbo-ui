@@ -1,0 +1,1 @@
+{"version":3,"file":"styles.js","sources":["../src/styles.ts"],"sourcesContent":["import { cva } from \"class-variance-authority\";\n\nexport const containerClass = cva(\n  \"flex items-center justify-center gap-60 px-120 py-120 sm:px-400 lg:px-880 md:py-240 rounded-160\",\n);\n"],"names":["containerClass","cva"],"mappings":"+CAEO,MAAMA,EAAiBC,EAC5B"}

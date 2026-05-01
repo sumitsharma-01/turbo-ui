@@ -1,0 +1,21 @@
+{
+  "name": "dls-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "crawl": "tsx src/crawler/index.ts",
+    "merge": "tsx src/props/index.ts",
+    "enrich": "tsx src/enrich/index.ts",
+    "dev": "vite --config src/ui/vite.config.ts",
+    "build-ui": "vite build --config src/ui/vite.config.ts",
+    "generate": "npm run crawl && npm run merge && npm run enrich"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "fuse.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  }
+}

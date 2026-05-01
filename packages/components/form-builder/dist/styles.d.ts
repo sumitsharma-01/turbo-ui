@@ -1,0 +1,11 @@
+export declare const formBuilderContainerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderBodyClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderFieldClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderFieldLabelClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderHelperTextClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderErrorTextClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderRadioOptionsClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderActionsClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderActionButtonClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const formBuilderSchemaErrorClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

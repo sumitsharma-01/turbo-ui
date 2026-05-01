@@ -1,0 +1,3 @@
+/* This component uses CVA (class-variance-authority) with Tailwind CSS classes */
+/* All styling is handled via CVA variants and minimal inline styles for dynamic properties */
+/* Add any custom CSS here if needed for component-specific styles that can't be handled with Tailwind */

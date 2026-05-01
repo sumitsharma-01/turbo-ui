@@ -1,0 +1,307 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Common Code Test" />
+
+# Common Code Test Utilities
+
+A collection of **pure TypeScript utilities** that can be used across both **React** and **React Native** platforms.
+
+These utilities are framework-agnostic and work with plain JavaScript/TypeScript.
+
+## Installation
+
+```typescript
+import { capitalize, formatCurrency, isValidEmail } from '@cspl/common-code-test';
+
+// Or import the entire namespace
+import { CommonUtils } from '@cspl/common-code-test';
+```
+
+---
+
+## String Utilities
+
+### `capitalize(str)`
+Capitalizes the first letter of a string.
+
+```typescript
+capitalize('hello')     // → 'Hello'
+capitalize('world')     // → 'World'
+```
+
+### `toTitleCase(str)`
+Converts a string to title case.
+
+```typescript
+toTitleCase('hello world')         // → 'Hello World'
+toTitleCase('THE QUICK BROWN FOX') // → 'The Quick Brown Fox'
+```
+
+### `truncate(str, maxLength, suffix?)`
+Truncates a string to a specified length with ellipsis.
+
+```typescript
+truncate('Hello World', 8)        // → 'Hello...'
+truncate('Hello World', 9, '…')   // → 'Hello Wo…'
+```
+
+### `toSlug(str)`
+Converts a string to slug format (kebab-case).
+
+```typescript
+toSlug('Hello World')      // → 'hello-world'
+toSlug('This is a Test!')  // → 'this-is-a-test'
+```
+
+---
+
+## Number Utilities
+
+### `formatNumber(num, locale?)`
+Formats a number with thousand separators.
+
+```typescript
+formatNumber(1234567)            // → '12,34,567' (Indian)
+formatNumber(1234567, 'en-US')   // → '1,234,567' (US)
+```
+
+### `formatCurrency(amount, currency?, locale?)`
+Formats a number as currency.
+
+```typescript
+formatCurrency(50000)                    // → '₹50,000'
+formatCurrency(1000, 'USD', 'en-US')     // → '$1,000'
+```
+
+### `clamp(value, min, max)`
+Clamps a number between min and max values.
+
+```typescript
+clamp(5, 0, 10)   // → 5
+clamp(-5, 0, 10)  // → 0
+clamp(15, 0, 10)  // → 10
+```
+
+### `roundTo(num, decimals)`
+Rounds a number to specified decimal places.
+
+```typescript
+roundTo(3.14159, 2)  // → 3.14
+roundTo(3.14159, 3)  // → 3.142
+```
+
+---
+
+## Array Utilities
+
+### `chunk(arr, size)`
+Chunks an array into smaller arrays of specified size.
+
+```typescript
+chunk([1, 2, 3, 4, 5], 2)  // → [[1, 2], [3, 4], [5]]
+```
+
+### `unique(arr)`
+Returns unique values from an array.
+
+```typescript
+unique([1, 2, 2, 3, 3, 3])      // → [1, 2, 3]
+unique(['a', 'b', 'a', 'c'])    // → ['a', 'b', 'c']
+```
+
+### `groupBy(arr, keyFn)`
+Groups array items by a key function.
+
+```typescript
+const items = [
+  { type: 'fruit', name: 'apple' },
+  { type: 'fruit', name: 'banana' },
+  { type: 'vegetable', name: 'carrot' },
+];
+
+groupBy(items, item => item.type)
+// → { fruit: [...], vegetable: [...] }
+```
+
+---
+
+## Object Utilities
+
+### `deepClone(obj)`
+Deep clones an object (for JSON-serializable objects).
+
+```typescript
+const original = { a: 1, b: { c: 2 } };
+const cloned = deepClone(original);
+// cloned.b !== original.b (different reference)
+```
+
+### `isEmpty(value)`
+Checks if a value is empty.
+
+```typescript
+isEmpty(null)      // → true
+isEmpty('')        // → true
+isEmpty([])        // → true
+isEmpty({})        // → true
+isEmpty('hello')   // → false
+isEmpty([1, 2])    // → false
+```
+
+### `pick(obj, keys)`
+Picks specified keys from an object.
+
+```typescript
+pick({ a: 1, b: 2, c: 3 }, ['a', 'c'])  // → { a: 1, c: 3 }
+```
+
+### `omit(obj, keys)`
+Omits specified keys from an object.
+
+```typescript
+omit({ a: 1, b: 2, c: 3 }, ['b'])  // → { a: 1, c: 3 }
+```
+
+---
+
+## Validation Utilities
+
+### `isValidEmail(email)`
+Validates an email address format.
+
+```typescript
+isValidEmail('test@example.com')  // → true
+isValidEmail('invalid')           // → false
+```
+
+### `isValidIndianPhone(phone)`
+Validates an Indian phone number (10 digits, optionally with +91 prefix).
+
+```typescript
+isValidIndianPhone('9876543210')     // → true
+isValidIndianPhone('+919876543210')  // → true
+isValidIndianPhone('1234567890')     // → false (doesn't start with 6-9)
+```
+
+### `isValidIndianRegNo(regNo)`
+Validates an Indian vehicle registration number.
+
+```typescript
+isValidIndianRegNo('DL01AB1234')     // → true
+isValidIndianRegNo('MH 12 DE 1234')  // → true (handles spaces)
+isValidIndianRegNo('INVALID')        // → false
+```
+
+---
+
+## Date Utilities
+
+### `formatDate(date, locale?, options?)`
+Formats a date to a readable string.
+
+```typescript
+formatDate(new Date())        // → '9 Jan 2026'
+formatDate('2024-01-15')      // → '15 Jan 2024'
+```
+
+### `getRelativeTime(date, locale?)`
+Returns relative time string.
+
+```typescript
+getRelativeTime(yesterday)    // → '1 day ago'
+getRelativeTime(tomorrow)     // → 'in 1 day'
+```
+
+---
+
+## Async Utilities
+
+### `debounce(fn, delay)`
+Creates a debounced version of a function.
+
+```typescript
+const debouncedSearch = debounce(search, 300);
+// Only triggers after 300ms of no input
+input.addEventListener('input', debouncedSearch);
+```
+
+### `throttle(fn, limit)`
+Creates a throttled version of a function.
+
+```typescript
+const throttledScroll = throttle(handleScroll, 100);
+// Executes at most every 100ms
+window.addEventListener('scroll', throttledScroll);
+```
+
+### `sleep(ms)`
+Returns a Promise that resolves after specified milliseconds.
+
+```typescript
+await sleep(1000); // Wait 1 second
+console.log('Done waiting');
+```
+
+---
+
+## Usage Examples
+
+### ReactJS
+
+```typescript
+import { useState } from 'react';
+import { isValidEmail, isValidIndianPhone } from '@cspl/common-code-test';
+
+function ContactForm({ onSubmit }) {
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+
+  const validate = () => {
+    if (!isValidEmail(email)) return false;
+    if (!isValidIndianPhone(phone)) return false;
+    return true;
+  };
+
+  return (
+    <form onSubmit={() => validate() && onSubmit()}>
+      <input value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input value={phone} onChange={(e) => setPhone(e.target.value)} />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+### React Native
+
+```typescript
+import { useState } from 'react';
+import { View, TextInput, Button } from 'react-native';
+import { isValidEmail, isValidIndianPhone } from '@cspl/common-code-test';
+
+function ContactForm({ onSubmit }) {
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+
+  const validate = () => {
+    if (!isValidEmail(email)) return false;
+    if (!isValidIndianPhone(phone)) return false;
+    return true;
+  };
+
+  return (
+    <View>
+      <TextInput value={email} onChangeText={setEmail} />
+      <TextInput value={phone} onChangeText={setPhone} />
+      <Button title="Submit" onPress={() => validate() && onSubmit()} />
+    </View>
+  );
+}
+```
+
+---
+
+## Key Takeaway
+
+The **business logic using utilities is identical** in both platforms. Only the UI components differ. This makes it easy to share validation, formatting, and data transformation logic across your web and mobile apps.
+

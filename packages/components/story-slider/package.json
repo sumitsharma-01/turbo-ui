@@ -1,0 +1,45 @@
+{
+  "name": "@cspl/story-slider",
+  "version": "0.4.130",
+  "description": "StorySlider component for Turbo UI",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "story-slider",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/button": "^0.5.3",
+    "@cspl/line-title": "^0.14.4",
+    "@cspl/slider": "^0.19.4",
+    "@cspl/slider-grid": "^0.30.1",
+    "@cspl/story-card": "^0.3.3",
+    "@cspl/theme": "^0.42.1",
+    "@cspl/video-player": "^0.7.56",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

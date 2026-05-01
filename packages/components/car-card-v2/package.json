@@ -1,0 +1,44 @@
+{
+  "name": "@cspl/car-card-v2",
+  "version": "0.35.13",
+  "description": "CarCardV2 component for Turbo UI - New version with updated props structure",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/index.module.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "car-card-v2",
+    "ui",
+    "design-system",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "@cspl/badge": "^0.9.2",
+    "@cspl/car-card-chip": "^0.4.3",
+    "@cspl/corner-badge": "^0.5.3",
+    "@cspl/link-button": "^0.14.1",
+    "@cspl/slider-carousel": "^0.12.4",
+    "@cspl/theme": "^0.42.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}

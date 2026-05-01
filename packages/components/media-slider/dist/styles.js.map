@@ -1,0 +1,1 @@
+{"version":3,"file":"styles.js","sources":["../src/styles.ts"],"sourcesContent":["export const mediaCardClass = \"overflow-hidden relative\";\n\nexport const controlIconClass =\n  \"text-slate-950 text-xl bg-white-alpha-90 p-40 rounded-full\";\n"],"names":["mediaCardClass","controlIconClass"],"mappings":"AAAO,MAAMA,EAAiB,2BAEjBC,EACX"}

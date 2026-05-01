@@ -1,0 +1,220 @@
+{
+  "placeholder": {
+    "animated": [
+      "BMW X5",
+      "Mercedes C-Class",
+      "Toyota Camry",
+      "Honda Civic",
+      "Tesla Model 3"
+    ],
+    "fixed": "Search for"
+  },
+  "tabs": [
+    {
+      "id": "2a7a2929-86dc-4e05-b407-c52ffd74ba22",
+      "icon": {
+        "id": "21bf362e-6331-46d4-8939-2f87a6b227c3",
+        "alt": "All unselected icon",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/square-grid-circle%2C%20layout%2C%20grid%2C%20list%2C%20category%2C%20categories-f8ffd41a-e8fa-49c1-a66f-64b8722726a1.png",
+        "type": "image"
+      },
+      "text": "All",
+      "color": "#392BCB",
+      "theme": "dark",
+      "title": "",
+      "redirection": {},
+      "selectedIcon": {
+        "id": "cba56ebb-acc6-4d25-8050-b3496d9050c8",
+        "fallbackUrl": "https://cdn.cars24.com/qa/vehicles/2025/08/22/square-grid-circle%2C%20layout%2C%20grid%2C%20list%2C%20category%2C%20categories-1-f44418d4-a8b8-4e63-985b-402a4c462622.png"
+      },
+      "media": {
+        "id": "all-media",
+        "alt": "All tab image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/square-grid-circle%2C%20layout%2C%20grid%2C%20list%2C%20category%2C%20categories-f8ffd41a-e8fa-49c1-a66f-64b8722726a1.png",
+        "type": "image",
+        "lazy": false
+      },
+      "selectedMedia": {
+        "id": "all-selected-media",
+        "alt": "All tab selected image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/square-grid-circle%2C%20layout%2C%20grid%2C%20list%2C%20category%2C%20categories-1-f44418d4-a8b8-4e63-985b-402a4c462622.png",
+        "type": "image",
+        "lazy": false
+      },
+      "placeholder": {
+        "animated": [
+          "BMW X5",
+          "Mercedes C-Class",
+          "Toyota Camry",
+          "Honda Civic",
+          "Tesla Model 3"
+        ],
+        "fixed": "Search for"
+      }
+    },
+    {
+      "id": "8af98f32-1edf-458e-948b-8645a36a02fd",
+      "icon": {
+        "id": "cc79f295-3553-4ebf-b32c-e017d4310b41",
+        "alt": "Buy used car unselected.png",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Buy%20used%20car%20unselected-e16f4636-9fbc-4c6b-9729-ff3f7c6740b3.png",
+        "type": "image"
+      },
+      "text": "Buy used car",
+      "color": "#2563EB",
+      "theme": "dark",
+      "redirection": {},
+      "selectedIcon": {
+        "id": "16545030-bd88-4577-a03a-2e0c5977921e",
+        "fallbackUrl": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Buy%20used%20car%20selected-2-d0f45bc2-0258-4148-9166-505eb3fd6e01.png"
+      },
+      "media": {
+        "id": "buy-media",
+        "alt": "Buy used car image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Buy%20used%20car%20unselected-e16f4636-9fbc-4c6b-9729-ff3f7c6740b3.png",
+        "type": "image",
+        "lazy": false
+      },
+      "selectedMedia": {
+        "id": "buy-selected-media",
+        "alt": "Buy used car selected image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Buy%20used%20car%20selected-2-d0f45bc2-0258-4148-9166-505eb3fd6e01.png",
+        "type": "image",
+        "lazy": false
+      },
+      "placeholder": {
+        "animated": [
+          "BMW 3 Series",
+          "Audi A4",
+          "Honda Accord",
+          "Hyundai Verna",
+          "Maruti Swift"
+        ],
+        "fixed": "Buy"
+      }
+    },
+    {
+      "id": "2b13eac9-c1f7-4aac-afce-b7cc97523e66",
+      "icon": {
+        "id": "ed7c519b-96a0-4407-8266-891ef9f459ab",
+        "alt": "Sell car unselected.png",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Sell%20car%20unselected-1fb30b21-b185-46db-b50a-fc2c6f8ea8c1.png",
+        "type": "image"
+      },
+      "text": "Sell car",
+      "color": "#DC2626",
+      "theme": "dark",
+      "redirection": {},
+      "selectedIcon": {
+        "id": "c322baa9-e5a0-43e0-b222-60f6fe721d40",
+        "fallbackUrl": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Sell%20car%20selected-4905e735-7c55-4449-9325-ce7578c6e8a1.png"
+      },
+      "media": {
+        "id": "sell-media",
+        "alt": "Sell car image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Sell%20car%20unselected-1fb30b21-b185-46db-b50a-fc2c6f8ea8c1.png",
+        "type": "image",
+        "lazy": false
+      },
+      "selectedMedia": {
+        "id": "sell-selected-media",
+        "alt": "Sell car selected image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Sell%20car%20selected-4905e735-7c55-4449-9325-ce7578c6e8a1.png",
+        "type": "image",
+        "lazy": false
+      },
+      "placeholder": {
+        "animated": [
+          "your BMW",
+          "your Mercedes",
+          "your Audi",
+          "your Honda",
+          "your car"
+        ],
+        "fixed": "Sell"
+      }
+    },
+    {
+      "id": "99f76584-eba2-45f5-8de8-258501ee41d8",
+      "icon": {
+        "id": "03d4f7be-f885-4bfa-9c63-75a603f8e68c",
+        "alt": "Get loans unselected.png",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Get%20loans%20unselected-1ec3e0a2-79bd-453c-b542-e5cb14d4716f.png",
+        "type": "image"
+      },
+      "text": "Get loans",
+      "color": "#059669",
+      "theme": "dark",
+      "redirection": {},
+      "selectedIcon": {
+        "id": "ddc45488-a0bc-40cc-9ef7-c491998a5870",
+        "fallbackUrl": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Get%20loans%20selected-313ee0be-bb72-48d6-97f2-d3fc21b16251.png"
+      },
+      "media": {
+        "id": "loans-media",
+        "alt": "Get loans image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Get%20loans%20unselected-1ec3e0a2-79bd-453c-b542-e5cb14d4716f.png",
+        "type": "image",
+        "lazy": false
+      },
+      "selectedMedia": {
+        "id": "loans-selected-media",
+        "alt": "Get loans selected image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Get%20loans%20selected-313ee0be-bb72-48d6-97f2-d3fc21b16251.png",
+        "type": "image",
+        "lazy": false
+      },
+      "placeholder": {
+        "animated": [
+          "car loan",
+          "bike loan",
+          "personal loan",
+          "home loan",
+          "loan options"
+        ],
+        "fixed": "Apply for"
+      }
+    },
+    {
+      "id": "b42f09f0-889b-47b0-a41e-7b5556e6d8fe",
+      "icon": {
+        "id": "6f3b727d-a417-4c4f-b939-838245654915",
+        "alt": "Car check unselected.png",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Car%20check%20unselected-56a04bba-6456-4780-8945-cf42cfbed2e4.png",
+        "type": "image"
+      },
+      "text": "Car check",
+      "color": "#EA580C",
+      "theme": "dark",
+      "redirection": {},
+      "selectedIcon": {
+        "id": "4bbdaeea-ed8e-4bd3-8995-8ec7c2f1b9f5",
+        "fallbackUrl": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Car%20check%20selected-2801781a-9e03-40f2-b36b-aacab7ffdaf5.png"
+      },
+      "media": {
+        "id": "carcheck-media",
+        "alt": "Car check image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Car%20check%20unselected-56a04bba-6456-4780-8945-cf42cfbed2e4.png",
+        "type": "image",
+        "lazy": false
+      },
+      "selectedMedia": {
+        "id": "carcheck-selected-media",
+        "alt": "Car check selected image",
+        "url": "https://cdn.cars24.com/qa/vehicles/2025/08/22/Car%20check%20selected-2801781a-9e03-40f2-b36b-aacab7ffdaf5.png",
+        "type": "image",
+        "lazy": false
+      },
+      "placeholder": {
+        "animated": [
+          "BMW history",
+          "Mercedes report",
+          "Honda inspection",
+          "car report",
+          "vehicle details"
+        ],
+        "fixed": "Check"
+      }
+    }
+  ]
+}

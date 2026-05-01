@@ -1,0 +1,809 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Component Development" />
+
+# Component Development Guide
+
+Learn how to create, build, test, and maintain components in the Turbo UI design system using Lerna for centralized package management.
+
+## 🚀 Quick Start
+
+### Creating a New Component
+
+```bash
+# Create a new component
+npm run create:component my-component
+
+# This creates the complete component structure including package.json
+```
+
+Generated structure:
+
+```
+packages/components/my-component/
+├── package.json              # Auto-generated package.json
+├── tsconfig.build.json       # TypeScript build config
+├── src/
+│   ├── index.tsx              # Main component
+│   ├── index.module.css       # CSS modules
+│   ├── index.test.tsx         # Jest tests
+│   ├── MyComponent.stories.tsx # Storybook stories
+│   └── setupTests.ts          # Test setup
+└── README.md                  # Component documentation
+```
+
+---
+
+## 📝 Component Rules & Guidelines
+
+### Naming Conventions
+
+- **Component names**: Must be **lowercase** with hyphens (kebab-case)
+- **File names**: Follow the same convention as component names
+- **Export names**: Use PascalCase for React components
+
+```bash
+# ✅ Valid component names
+npm run create:component button
+npm run create:component user-profile
+npm run create:component data-table
+npm run create:component card123
+
+# ❌ Invalid component names
+npm run create:component Button        # Contains uppercase
+npm run create:component userProfile   # camelCase
+npm run create:component user_profile  # snake_case
+```
+
+### Component Structure
+
+```tsx
+// packages/components/button/src/index.tsx
+import React from 'react';
+import { cn } from '../../../../utils/cn';
+import styles from './index.module.css';
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'outline';
+  size?: 'sm' | 'md' | 'lg';
+  isLoading?: boolean;
+}
+
+export const Button: React.FC<ButtonProps> = ({
+  variant = 'primary',
+  size = 'md',
+  isLoading = false,
+  children,
+  className,
+  disabled,
+  ...props
+}) => {
+  return (
+    <button
+      className={cn(
+        styles.button,
+        styles[`button--${size}`],
+        styles[`button--${variant}`],
+        disabled && styles['button--disabled'],
+        className
+      )}
+      disabled={disabled || isLoading}
+      {...props}
+    >
+      {isLoading ? 'Loading...' : children}
+    </button>
+  );
+};
+
+// Default export for convenience
+export default Button;
+```
+
+### CSS Modules
+
+```css
+/* packages/components/button/src/index.module.css */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.button--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.button--md {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.button--lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+}
+
+.button--primary {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.button--primary:hover {
+  background-color: #2563eb;
+}
+
+.button--secondary {
+  background-color: #6b7280;
+  color: white;
+}
+
+.button--outline {
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.button--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+---
+
+## 🧪 Testing Components
+
+### Test Structure
+
+```tsx
+// packages/components/button/src/index.test.tsx
+import React from 'react';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { Button } from './index';
+
+describe('Button', () => {
+  it('renders with default props', () => {
+    render(<Button>Click me</Button>);
+    const button = screen.getByRole('button', { name: /click me/i });
+    expect(button).toBeInTheDocument();
+  });
+
+  it('applies variant classes', () => {
+    render(<Button variant="secondary">Button</Button>);
+    const button = screen.getByRole('button');
+    expect(button).toHaveClass('button--secondary');
+  });
+
+  it('applies size classes', () => {
+    render(<Button size="lg">Button</Button>);
+    const button = screen.getByRole('button');
+    expect(button).toHaveClass('button--lg');
+  });
+
+  it('handles click events', () => {
+    const handleClick = jest.fn();
+    render(<Button onClick={handleClick}>Click me</Button>);
+
+    const button = screen.getByRole('button');
+    fireEvent.click(button);
+
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows loading state', () => {
+    render(<Button isLoading>Button</Button>);
+
+    const button = screen.getByRole('button');
+    expect(button).toBeDisabled();
+    expect(button).toHaveTextContent('Loading...');
+  });
+});
+```
+
+### Running Tests
+
+```bash
+# Test specific component
+npm run test:component button
+
+# Test with coverage
+npm run test:component button -- --coverage
+
+# Test in watch mode
+npm run test:component button -- --watch
+
+# Test all components
+npm run test
+```
+
+---
+
+## 📚 Storybook Stories
+
+Create comprehensive stories for documentation and testing:
+
+```tsx
+// packages/components/button/src/Button.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from './index';
+
+const meta: Meta<typeof Button> = {
+  title: 'Components/Button',
+  component: Button,
+  parameters: {
+    layout: 'centered',
+  },
+  tags: ['autodocs'],
+  argTypes: {
+    variant: {
+      control: { type: 'select' },
+      options: ['primary', 'secondary', 'outline'],
+    },
+    size: {
+      control: { type: 'select' },
+      options: ['sm', 'md', 'lg'],
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {
+  args: {
+    children: 'Button',
+    variant: 'primary',
+  },
+};
+
+export const Secondary: Story = {
+  args: {
+    children: 'Button',
+    variant: 'secondary',
+  },
+};
+
+export const AllSizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+      <Button size="sm">Small</Button>
+      <Button size="md">Medium</Button>
+      <Button size="lg">Large</Button>
+    </div>
+  ),
+};
+
+export const Loading: Story = {
+  args: {
+    children: 'Loading...',
+    isLoading: true,
+  },
+};
+```
+
+---
+
+## 🏗️ Building Components
+
+### Individual Component Builds
+
+```bash
+# Build specific component
+npm run build:component button
+
+# This creates:
+# - packages/components/button/dist/ (compiled output)
+# - TypeScript definitions
+# - Source maps
+```
+
+### Build Output Structure
+
+```
+packages/components/button/dist/
+├── index.js           # Compiled JavaScript
+├── index.js.map       # Source map
+├── index.d.ts         # TypeScript definitions
+└── index.d.ts.map     # TypeScript source map
+```
+
+### Build All Components
+
+```bash
+# Build all components
+npm run build
+
+# Validates all packages
+# Creates all dist directories
+# Updates package.json files
+```
+
+---
+
+## 📦 Versioning & Release with Lerna
+
+### Version Management
+
+```bash
+# Check current versions
+npm run packages
+
+# Check for changed packages
+npm run packages:changed
+
+# View package dependency graph
+npm run packages:graph
+
+# Check package dependents
+npm run packages:dependents
+
+# Check package dependencies
+npm run packages:dependencies
+```
+
+### Lerna Version Commands
+
+```bash
+# Auto-detect version bump from conventional commits
+npm run version
+
+# Force specific version bumps
+npm run version:patch    # 0.8.3 → 0.8.4
+npm run version:minor    # 0.8.3 → 0.9.0
+npm run version:major    # 0.8.3 → 1.0.0
+npm run version:beta     # Create beta version
+```
+
+### Publishing with Lerna
+
+```bash
+# Publish to latest tag
+npm run publish
+
+# Publish to beta tag
+npm run publish:beta
+
+# Complete release workflows
+npm run release          # Build + Version + Publish
+npm run release:beta     # Build + Beta Version + Publish Beta
+npm run release:auto     # Full automated release
+```
+
+### Release Process
+
+**Conventional Commit Workflow** (Recommended):
+
+```bash
+# 1. Create feature branch and make changes
+git checkout -b feature/my-changes
+# ... make changes ...
+
+# 2. Commit using Commitizen (REQUIRED)
+npm run commit
+# Follow the interactive prompts to create conventional commits
+
+# 3. Create PR to main/master branch
+# 4. Lerna automatically:
+#    - Analyzes conventional commits
+#    - Determines version bumps needed
+#    - Updates package.json versions
+#    - Creates git tags
+#    - Generates changelog
+#    - Publishes to npm
+```
+
+### 🚫 Direct Git Commits Blocked
+
+**Important**: Direct `git commit` commands are blocked to ensure all commits follow our standards:
+
+```bash
+# ❌ This will be blocked
+git commit -m "feat(button): add new feature"
+
+# ✅ Use this instead
+npm run commit
+```
+
+**Why this restriction?**
+- Ensures all commits follow conventional commit standards
+- Runs full validation (linting, formatting, tests) before commit
+- Prevents accidental commits that bypass quality checks
+- Maintains consistent commit history for automated releases
+
+**Emergency Commits** (Use sparingly):
+```bash
+# For emergency fixes or CI/CD only
+npm run commit:emergency
+```
+
+**What happens when you try direct git commit:**
+```
+❌ Direct git commit is blocked!
+
+💡 Please use 'npm run commit' instead to ensure proper validation and conventional commits.
+
+   npm run commit
+
+This ensures:
+  ✅ Proper commit message formatting
+  ✅ All validations pass
+  ✅ Conventional commit standards
+```
+
+**Manual Version Control** (For testing only):
+
+```bash
+# Manual version control (development only)
+npm run version:patch   # Choose specific version bump
+npm run build           # Build components
+npm run publish         # Publish to npm (with proper auth)
+```
+
+### GitHub Actions
+
+The system uses automated workflows for releases:
+
+1. **Main CI Pipeline**: Runs on all PRs and pushes to main/master/develop/rc/beta
+2. **Branch Protection**: Enforces conventional commits and quality checks
+3. **Branch Sync Check**: Ensures branches are up-to-date before merging
+4. **Automated Releases**: Lerna handles versioning and publishing
+5. **Storybook Deployment**: Deploys documentation after successful builds
+6. **Component Utils**: Actions for individual component operations
+
+---
+
+## 🔧 Advanced Patterns
+
+### Compound Components
+
+```tsx
+// Button with compound pattern
+export const Button = ({ children, ...props }) => (
+  <button {...props}>{children}</button>
+);
+
+export const ButtonGroup = ({ children, attached = false, ...props }) => (
+  <div className={`button-group ${attached ? 'attached' : ''}`} {...props}>
+    {children}
+  </div>
+);
+
+// Export as compound
+Button.Group = ButtonGroup;
+export default Button;
+```
+
+### Polymorphic Components
+
+```tsx
+interface ButtonProps<T extends React.ElementType = 'button'> {
+  as?: T;
+  variant?: 'primary' | 'secondary';
+}
+
+export const Button = <T extends React.ElementType = 'button'>({
+  as,
+  children,
+  ...props
+}: ButtonProps<T> &
+  Omit<React.ComponentPropsWithoutRef<T>, keyof ButtonProps<T>>) => {
+  const Component = as || 'button';
+
+  return <Component {...props}>{children}</Component>;
+};
+```
+
+### Forwarding Refs
+
+```tsx
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ children, variant = 'primary', ...props }, ref) => {
+    return (
+      <button ref={ref} className={`button ${variant}`} {...props}>
+        {children}
+      </button>
+    );
+  }
+);
+
+Button.displayName = 'Button';
+```
+
+---
+
+## 🛠️ Development Workflow
+
+### 1. Local Development
+
+```bash
+# Start Storybook
+npm run storybook
+
+# Watch mode for specific component
+npm run test:component button -- --watch
+
+# Build and test
+npm run build:component button
+npm run test:component button
+```
+
+### 2. Pull Request Workflow
+
+1. **Create feature branch**: `git checkout -b feature/new-button-variant`
+2. **Make changes**: Update component, tests, and stories
+3. **Test locally**: `npm run validate`
+4. **Create PR to main branch**: Target the main/master branch
+5. **CI validation**: Automatic quality checks and component testing
+6. **Review and merge**: Manual review and merge to main branch
+
+### 3. Release Workflow
+
+1. **Merge to main branch**: Triggers quality checks and version management
+2. **Automated version bumping**: Conventional commits determine version changes
+3. **Production build**: Components built with production flags
+4. **Git tag creation**: Version tags created automatically
+5. **NPM publishing**: Individual packages published to registry
+6. **Storybook deployment**: Documentation deployed automatically
+
+---
+
+## 💬 Commit Configuration & Conventional Commits
+
+Our automated release system relies on **conventional commits** to determine version bumps and generate changelogs. Here's everything you need to know:
+
+### Commit Types & Version Impact
+
+The system recognizes these commit types and their effects on versioning:
+
+#### 🚀 **New Features** (Minor Version Bump)
+
+```bash
+# Examples
+git commit -m "feat(button): add loading state with spinner animation"
+git commit -m "feat(theme): add dark mode color tokens"
+git commit -m "feat: add new DataTable component"
+```
+
+#### 🐛 **Bug Fixes** (Patch Version Bump)
+
+```bash
+# Examples
+git commit -m "fix(button): resolve disabled state styling issue"
+git commit -m "fix(theme): correct primary color contrast ratio"
+git commit -m "fix: resolve TypeScript import errors"
+```
+
+#### ⚡ **Performance Improvements** (Patch Version Bump)
+
+```bash
+# Examples
+git commit -m "perf(button): optimize render performance with React.memo"
+git commit -m "perf(theme): reduce CSS bundle size by 20%"
+git commit -m "perf: lazy load component stories"
+```
+
+#### 🔄 **Reverts** (Patch Version Bump)
+
+```bash
+# Examples
+git commit -m "revert(button): revert loading state changes"
+git commit -m "revert: revert previous theme updates"
+```
+
+#### 📝 **Documentation Only** (No Version Bump)
+
+```bash
+# Examples
+git commit -m "docs(button): update usage examples in README"
+git commit -m "docs: add component development guidelines"
+git commit -m "docs(storybook): improve button stories documentation"
+```
+
+#### 🎨 **Code Style** (No Version Bump)
+
+```bash
+# Examples
+git commit -m "style(button): fix ESLint warnings and formatting"
+git commit -m "style: standardize import order across components"
+git commit -m "style(css): improve naming consistency"
+```
+
+#### ♻️ **Code Refactoring** (No Version Bump)
+
+```bash
+# Examples
+git commit -m "refactor(button): extract common styling logic"
+git commit -m "refactor: consolidate theme token imports"
+git commit -m "refactor(utils): improve type safety"
+```
+
+#### 🧪 **Testing** (No Version Bump)
+
+```bash
+# Examples
+git commit -m "test(button): add comprehensive accessibility tests"
+git commit -m "test: increase coverage for theme utilities"
+git commit -m "test(e2e): add visual regression tests"
+```
+
+#### 🔧 **Maintenance & Chores** (No Version Bump)
+
+```bash
+# Examples
+git commit -m "chore(deps): update React to v18.2.0"
+git commit -m "chore: update package.json scripts"
+git commit -m "chore(config): update ESLint configuration"
+```
+
+#### ⚙️ **CI/CD Configuration** (No Version Bump)
+
+```bash
+# Examples
+git commit -m "ci: update GitHub Actions workflow"
+git commit -m "ci(storybook): fix deployment configuration"
+git commit -m "ci: add automated security scanning"
+```
+
+#### 🔨 **Build System** (No Version Bump)
+
+```bash
+# Examples
+git commit -m "build: optimize Webpack configuration"
+git commit -m "build(vite): update bundling settings"
+git commit -m "build: improve TypeScript compilation speed"
+```
+
+### 💥 Breaking Changes (Major Version Bump)
+
+For breaking changes, add `BREAKING CHANGE:` in the commit body or use `!` after the type:
+
+```bash
+# Option 1: Using BREAKING CHANGE in body
+git commit -m "feat(button): redesign API for better flexibility
+
+BREAKING CHANGE: ButtonProps interface has changed.
+- `color` prop renamed to `variant`
+- `size` prop now accepts 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+- Removed deprecated `theme` prop"
+
+# Option 2: Using ! notation
+git commit -m "feat(button)!: redesign component API"
+```
+
+### 🎯 Commit Message Best Practices
+
+#### Structure
+
+```
+<type>(<scope>): <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+#### Guidelines
+
+1. **Use lowercase**: All commit messages should be lowercase
+2. **Be specific**: Include the component scope when applicable
+3. **Present tense**: Use imperative mood ("add feature" not "added feature")
+4. **Clear description**: Explain what the change does, not how
+
+#### ✅ Good Examples
+
+```bash
+git commit -m "feat(button): add fullWidth prop for responsive layouts"
+git commit -m "fix(theme): resolve color token inheritance issues"
+git commit -m "docs(button): add accessibility guidelines"
+git commit -m "test(theme): add unit tests for color utilities"
+```
+
+#### ❌ Bad Examples
+
+```bash
+git commit -m "Update button"                    # Too vague
+git commit -m "Fix Bug"                         # Not descriptive
+git commit -m "Added new feature to Button"    # Wrong tense
+git commit -m "FEAT(BUTTON): ADD LOADING"      # Wrong case
+```
+
+### 🔍 Scopes Reference
+
+Valid scopes include any component name plus these special scopes:
+
+- `button`, `theme`, `card`, etc. (any component name)
+- `release` - Release-related changes
+- `deps` - Dependency updates
+- `docs` - Documentation updates
+- `ci` - CI/CD changes
+- `config` - Configuration changes
+- `build` - Build system changes
+- `test` - Testing infrastructure
+
+### 🤖 Automated Validation
+
+The system automatically validates your commits using:
+
+- **Commitlint**: Enforces conventional commit format
+- **Husky**: Runs validation on commit
+- **GitHub Actions**: Validates commits in PRs
+
+If your commit doesn't follow the convention, you'll see an error like:
+
+```
+✖   subject may not be empty [subject-empty]
+✖   type may not be empty [type-empty]
+✖   scope must be one of [button, theme, docs, ci, config, build, test] [scope-enum]
+```
+
+---
+
+## ✅ Best Practices
+
+### Component Design
+
+- **Single Responsibility**: Each component should have one clear purpose
+- **Composition over Inheritance**: Use composition patterns
+- **Accessibility**: Include proper ARIA attributes and keyboard navigation
+- **Performance**: Optimize for tree-shaking and bundle size
+
+### Code Quality
+
+- **TypeScript**: Use strict TypeScript for all components
+- **Props Interface**: Always define clear prop interfaces
+- **Default Props**: Provide sensible defaults
+- **Error Boundaries**: Handle edge cases gracefully
+
+### Documentation
+
+- **JSDoc Comments**: Document complex props and functions
+- **Storybook Stories**: Cover all use cases and variants
+- **README Updates**: Keep component documentation current
+- **Examples**: Include real-world usage examples
+
+### Testing
+
+- **Coverage**: Aim for >90% test coverage
+- **Edge Cases**: Test loading, error, and empty states
+- **Accessibility**: Include accessibility tests
+- **Visual Regression**: Use Storybook for visual testing
+
+---
+
+## 🆘 Troubleshooting
+
+### Common Issues
+
+1. **Build failures**: Check TypeScript errors and CSS syntax
+2. **Test failures**: Ensure proper setup and mocking
+3. **Import errors**: Verify export structure and paths
+4. **Style conflicts**: Use CSS modules properly
+
+### Debug Commands
+
+```bash
+# Validate everything
+npm run validate
+
+# Check specific component
+npm run build:component button
+npm run test:component button
+
+# Check package status
+npm run packages
+npm run packages:changed
+npm run packages:graph
+
+# Check Lerna status
+npx lerna status
+npx lerna changed
+```
+
+---

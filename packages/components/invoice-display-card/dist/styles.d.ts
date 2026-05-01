@@ -1,0 +1,11 @@
+export declare const containerClass = "flex flex-col pt-160 px-160 pb-160 w-full rounded-120 overflow-hidden border border-white-alpha-10 bg-gradient-to-b from-white-alpha-20 to-transparent";
+export declare const itemRowClass = "flex items-center justify-between w-full pl-60 pr-160 pt-10 pb-10";
+export declare const itemContentClass = "flex flex-col gap-20 items-start justify-center";
+export declare const itemTitleRowClass = "flex items-center gap-40";
+export declare const itemTitleClass = "text-fs-130 font-medium text-white-500";
+export declare const itemDescriptionClass = "text-fs-130 font-normal text-white-alpha-70";
+export declare const itemValueClass = "text-fs-130 font-medium text-white-500";
+export declare const totalRowClass = " flex items-center justify-between w-full pt-120 pb-80 pl-60 pr-160";
+export declare const totalLabelClass = "text-fs-130 font-semibold text-white-500";
+export declare const totalValueClass = "text-fs-130 font-bold text-white-500";
+//# sourceMappingURL=styles.d.ts.map

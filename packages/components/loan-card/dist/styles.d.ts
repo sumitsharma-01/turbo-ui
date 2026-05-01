@@ -1,0 +1,14 @@
+export declare const containerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const imageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const imagePlaceholderClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleBadgeContainerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const descriptionClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const arrowButtonClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const separatorClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailsClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailRowClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailLabelClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const detailValueClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

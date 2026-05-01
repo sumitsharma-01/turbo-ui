@@ -1,0 +1,1 @@
+"use strict";import{jsx as e}from"react/jsx-runtime";import n from"@cspl/full-bleed-banner";import"react";const m=({media:i,redirection:r,configuration:o,widgetHeader:a,onItemClick:t,ImageLoader:d})=>e("div",{className:"flex flex-col",children:e(n,{media:i,redirection:r,configuration:o,onItemClick:t,ImageLoader:d,widgetHeader:a,hasSingleBanner:!0})});export{m as default};

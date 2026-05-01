@@ -1,0 +1,15 @@
+export declare const containerClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const profileSectionClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const profileContentClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const decorativeImageWrapClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const decorativeImageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const avatarWrapClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const thumbnailWrapClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const avatarRingClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const avatarImageWrapClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const avatarImageClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const avatarInitialClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const personalDetailsClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const nameClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const subtitleClass: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

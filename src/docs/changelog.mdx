@@ -1,0 +1,76 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Changelog } from './changelog-component';
+
+<Meta title="Documentation/Changelog" />
+
+# Changelog
+
+Dynamic changelog showing all package releases and changes across the Turbo UI design system.
+
+<Changelog />
+
+---
+
+## 📋 Commands Reference
+
+### View Changes
+
+```bash
+# Check what packages have changed
+npm run packages:changed
+
+# See detailed differences
+npm run packages:diff
+
+# List current versions
+npm run packages
+
+# Generate changelog data
+npm run generate-changelog
+```
+
+### Create Releases
+
+```bash
+# Automatic release (recommended)
+npm run release:automated
+
+# Manual version bumps
+npm run bump:patch
+npm run bump:minor
+npm run bump:major
+```
+
+### Conventional Commits with Commitizen
+
+```bash
+# Use Commitizen for all commits (REQUIRED)
+npm run commit
+
+# This will guide you through creating conventional commits:
+# - feat(button): add loading state
+# - fix(theme): resolve color contrast
+# - docs: update installation guide
+```
+
+---
+
+## 🚀 How It Works
+
+This changelog is **automatically generated** from your git commit history and Lerna-generated changelog files:
+
+- **`feat:`** → Minor version bump + "Features" section
+- **`fix:`** → Patch version bump + "Bug Fixes" section
+- **`BREAKING CHANGE:`** → Major version bump + "Breaking Changes" section
+- **`docs:`**, **`style:`**, **`test:`** → No version bump, but documented
+
+The system parses your commit history and creates beautiful, structured changelogs for each package independently.
+
+> **💡 Note:** This dynamic changelog replaces traditional `CHANGELOG.md` files in the repository.
+> All changelog information is now centralized and visually presented in Storybook for better developer experience.
+
+### Update Process
+
+1. **Automatic**: Changelogs update when you run `npm run release:automated`
+2. **Manual**: Run `npm run generate-changelog` to refresh the Storybook view
+3. **CI/CD**: Can be automated in your build process to always show latest changes

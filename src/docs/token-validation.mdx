@@ -1,0 +1,565 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useEffect, useRef, useState } from "react";
+import {
+  allSpacingTokens,
+  allBorderRadiusTokens,
+  allBorderWidthTokens,
+  allOpacityTokens,
+} from "../../packages/theme/src/design-tokens";
+import { primitiveColorDefinitions } from "../../packages/theme/src/color-tokens";
+import { themeSemanticTokens } from "../../packages/theme/src/semantic-tokens";
+import { sharedSemanticAliases } from "../../packages/theme/src/themes/brand-aliases";
+import {
+  fontFamilyTokens,
+  allLetterSpacingTokens,
+  lineHeightTokens,
+  typographySizeTokens,
+} from "../../packages/theme/src/font-tokens";
+import { typographyStyleTokens } from "../../packages/theme/src/typography-style-tokens";
+
+<Meta title="Documentation/Token Validation" />
+
+# Token Validation (Visual Playground)
+
+This page is visual-only. It renders token-driven components so you can verify behavior by eye while switching themes.
+
+export const TokenVisualPlayground = () => {
+  const themes = ["cars24", "carsinfo", "vehicleinfo", "teambhp"];
+  const getStorybookTheme = () => {
+    if (typeof window === "undefined" || typeof document === "undefined") {
+      return "cars24";
+    }
+
+    const globals = new URLSearchParams(window.location.search).get("globals");
+    const themeFromGlobals = globals
+      ?.split(";")
+      .find((globalValue) => globalValue.startsWith("theme:"))
+      ?.replace("theme:", "");
+    if (themes.includes(themeFromGlobals)) return themeFromGlobals;
+
+    const themeFromDom =
+      document.body.getAttribute("data-theme") ||
+      document.documentElement.getAttribute("data-theme");
+    return themes.includes(themeFromDom) ? themeFromDom : "cars24";
+  };
+  const [theme, setTheme] = useState(getStorybookTheme);
+  const scopeRef = useRef(null);
+  const [computedThemeVars, setComputedThemeVars] = useState({});
+
+  const stripTokenPrefix = (key, prefix) =>
+    key.startsWith(prefix) ? key.slice(prefix.length) : key;
+
+  const spacingNewKeys = Object.keys(allSpacingTokens).filter((k) =>
+    k.startsWith("gap-"),
+  );
+  const spacingLegacyKeys = Object.keys(allSpacingTokens).filter(
+    (k) => !k.startsWith("gap-"),
+  );
+  const radiusKeys = Object.keys(allBorderRadiusTokens).filter((k) =>
+    k.startsWith("radius-"),
+  );
+  const radiusLegacyKeys = Object.keys(allBorderRadiusTokens).filter(
+    (k) => !k.startsWith("radius-"),
+  );
+  const borderNewKeys = Object.keys(allBorderWidthTokens).filter((k) =>
+    k.startsWith("stroke-"),
+  );
+  const borderLegacyKeys = Object.keys(allBorderWidthTokens).filter(
+    (k) => !k.startsWith("stroke-"),
+  );
+  const opacityKeys = Object.keys(allOpacityTokens).filter((k) =>
+    k.startsWith("opacity-"),
+  );
+  const opacityLegacyKeys = Object.keys(allOpacityTokens).filter(
+    (k) => !k.startsWith("opacity-"),
+  );
+
+  const colorFamilies = ["cobalt-blue", "brand", "brand-alt", "alpha-black", "alpha-white"];
+  const flattenedPrimitiveColors = Object.entries(primitiveColorDefinitions).reduce(
+    (acc, [family, shades]) => {
+      Object.entries(shades || {}).forEach(([shade, value]) => {
+        acc[`${family}-${shade}`] = value;
+      });
+      return acc;
+    },
+    {},
+  );
+  const semanticAliasKeys = Object.keys(sharedSemanticAliases).filter(
+    (k) => themeSemanticTokens[theme]?.[k] !== undefined,
+  );
+  const requestedBrandAltChecks = [
+    "bg-brand-base-alt",
+    "bg-brand-base-alt-hover",
+    "bg-brand-bold-alt",
+    "bg-brand-bold-alt-hover",
+    "bg-brand-bold-hover",
+    "bg-brand-subtle-alt",
+    "bg-brand-subtle-alt-hover",
+    "bg-brand-subtler-alt",
+    "bg-brand-subtler-alt-hover",
+  ].filter((k) => themeSemanticTokens[theme]?.[k] !== undefined);
+  const activeThemeSemanticTokens = themeSemanticTokens[theme] || {};
+  const typographyStyleKeys = Object.keys(typographyStyleTokens);
+
+  const sectionStyle = {
+    background: "#ffffff",
+    border: "1px solid #e2e8f0",
+    borderRadius: "10px",
+    padding: "0.9rem",
+    marginBottom: "1rem",
+  };
+
+  useEffect(() => {
+    if (!scopeRef.current) return;
+    const styles = getComputedStyle(scopeRef.current);
+    setComputedThemeVars({
+      "brand-50": styles.getPropertyValue("--brand-50").trim(),
+      "brand-500": styles.getPropertyValue("--brand-500").trim(),
+      "radius-xs": styles.getPropertyValue("--radius-xs").trim(),
+      "radius-alt-xs": styles.getPropertyValue("--radius-alt-xs").trim(),
+      "font-weight-normal": styles
+        .getPropertyValue("--font-weight-normal")
+        .trim(),
+      "font-weight-medium": styles
+        .getPropertyValue("--font-weight-medium")
+        .trim(),
+      "font-weight-semibold": styles
+        .getPropertyValue("--font-weight-semibold")
+        .trim(),
+      "font-weight-bold": styles.getPropertyValue("--font-weight-bold").trim(),
+    });
+  }, [theme]);
+
+  useEffect(() => {
+    if (typeof MutationObserver === "undefined") return;
+
+    const syncThemeFromStorybook = () => {
+      const storybookTheme = getStorybookTheme();
+      setTheme((currentTheme) =>
+        currentTheme === storybookTheme ? currentTheme : storybookTheme,
+      );
+    };
+
+    syncThemeFromStorybook();
+
+    const observer = new MutationObserver(syncThemeFromStorybook);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    window.addEventListener("popstate", syncThemeFromStorybook);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("popstate", syncThemeFromStorybook);
+    };
+  }, []);
+
+  const resolveSemanticTokenValue = (tokenName, depth = 0) => {
+    if (depth > 6) return "(cycle)";
+    const raw = activeThemeSemanticTokens[tokenName];
+    if (!raw) return "(missing)";
+    const varMatch = /^var\(--([^)]+)\)$/.exec(raw.trim());
+    if (!varMatch) return raw;
+
+    const ref = varMatch[1];
+    if (ref.startsWith("color-")) {
+      const primitiveName = ref.slice(6);
+      return flattenedPrimitiveColors[primitiveName] || raw;
+    }
+    if (activeThemeSemanticTokens[ref]) {
+      return resolveSemanticTokenValue(ref, depth + 1);
+    }
+    return raw;
+  };
+
+  return (
+    <div
+      ref={scopeRef}
+      data-theme={theme}
+      style={{
+        padding: "1rem",
+        background: "#f8fafc",
+        border: "1px solid #e2e8f0",
+        borderRadius: "12px",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1rem" }}>
+        <strong>Theme:</strong>
+        {themes.map((t) => (
+          <button
+            key={t}
+            onClick={() => setTheme(t)}
+            style={{
+              border: "1px solid #cbd5e1",
+              borderRadius: "6px",
+              padding: "0.35rem 0.65rem",
+              background: theme === t ? "#dbeafe" : "#fff",
+              cursor: "pointer",
+              fontWeight: theme === t ? 600 : 400,
+            }}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+
+      <div style={sectionStyle}>
+        <h3 style={{ marginTop: 0 }}>Theme-Dependent Tokens (Must Change)</h3>
+        <div style={{ marginBottom: "0.6rem", fontSize: "0.85rem", color: "#475569" }}>
+          active theme: <strong>{theme}</strong>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "0.75rem", marginBottom: "0.8rem" }}>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem", marginBottom: "0.35rem" }}>
+              --brand-50: {computedThemeVars["brand-50"]}
+            </div>
+            <div style={{ height: "34px", borderRadius: "6px", background: "var(--brand-50)", border: "1px solid #cbd5e1" }} />
+          </div>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem", marginBottom: "0.35rem" }}>
+              --brand-500: {computedThemeVars["brand-500"]}
+            </div>
+            <div style={{ height: "34px", borderRadius: "6px", background: "var(--brand-500)", border: "1px solid #cbd5e1" }} />
+          </div>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem", marginBottom: "0.35rem" }}>
+              --radius-xs: {computedThemeVars["radius-xs"]}
+            </div>
+            <div style={{ width: "96px", height: "34px", borderRadius: "var(--radius-xs)", background: "var(--color-slate-300)" }} />
+          </div>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem", marginBottom: "0.35rem" }}>
+              --radius-alt-xs: {computedThemeVars["radius-alt-xs"]}
+            </div>
+            <div style={{ width: "96px", height: "34px", borderRadius: "var(--radius-alt-xs)", background: "var(--color-slate-300)" }} />
+          </div>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "0.75rem" }}>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem" }}>--font-weight-normal: {computedThemeVars["font-weight-normal"]}</div>
+            <div style={{ fontWeight: "var(--font-weight-normal)" }}>Normal weight sample</div>
+          </div>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem" }}>--font-weight-medium: {computedThemeVars["font-weight-medium"]}</div>
+            <div style={{ fontWeight: "var(--font-weight-medium)" }}>Medium weight sample</div>
+          </div>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem" }}>--font-weight-semibold: {computedThemeVars["font-weight-semibold"]}</div>
+            <div style={{ fontWeight: "var(--font-weight-semibold)" }}>Semibold weight sample</div>
+          </div>
+          <div style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem" }}>
+            <div style={{ fontFamily: "monospace", fontSize: "0.78rem" }}>--font-weight-bold: {computedThemeVars["font-weight-bold"]}</div>
+            <div style={{ fontWeight: "var(--font-weight-bold)" }}>Bold weight sample</div>
+          </div>
+        </div>
+      </div>
+
+      <div style={sectionStyle}>
+        <h3 style={{ marginTop: 0 }}>Spacing (new naming)</h3>
+        <div style={{ marginBottom: "0.65rem", fontSize: "0.85rem", color: "#475569" }}>
+          static utility sample: <code>gap-10</code>
+          <div className="grid grid-cols-2 gap-10" style={{ maxWidth: "200px", marginTop: "0.35rem" }}>
+            <div className="h-6 bg-slate-200 rounded-sm" />
+            <div className="h-6 bg-slate-300 rounded-sm" />
+          </div>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "0.75rem" }}>
+          {spacingNewKeys.map((key) => {
+            return (
+              <div key={key} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+                <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.4rem" }}>
+                  {`--${key} / p-${stripTokenPrefix(key, "gap-")} / gap-${stripTokenPrefix(key, "gap-")}`}
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: `var(--${key})` }}>
+                  <div className="h-8 bg-slate-200 rounded-sm" />
+                  <div className="h-8 bg-slate-300 rounded-sm" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div style={sectionStyle}>
+        <h3 style={{ marginTop: 0 }}>Spacing (legacy-compatible numeric keys)</h3>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "0.75rem" }}>
+          {spacingLegacyKeys.map((key) => (
+            <div key={key} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.4rem" }}>
+                {`p-${key} / gap-${key}: ${allSpacingTokens[key].value}`}
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: allSpacingTokens[key].value }}>
+                <div className="h-8 bg-slate-200 rounded-sm" />
+                <div className="h-8 bg-slate-300 rounded-sm" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={sectionStyle}>
+        <h3 style={{ marginTop: 0 }}>Radius + Border + Opacity</h3>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "0.75rem" }}>
+          {radiusKeys.map((key) => (
+            <div key={key} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.35rem" }}>
+                {`--${key} / rounded-${stripTokenPrefix(key, "radius-")}`}
+              </div>
+              <div
+                style={{
+                  height: "48px",
+                  width: "96px",
+                  borderRadius: `var(--${key})`,
+                  background: "var(--color-slate-300)",
+                }}
+              />
+            </div>
+          ))}
+          {borderNewKeys.map((key) => (
+            <div key={key} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.35rem" }}>
+                {`--${key} / border-${stripTokenPrefix(key, "stroke-")}`}
+              </div>
+              <div
+                style={{
+                  height: "48px",
+                  width: "96px",
+                  borderStyle: "solid",
+                  borderColor: "var(--color-slate-700)",
+                  borderWidth: `var(--${key})`,
+                  borderRadius: "6px",
+                }}
+              />
+            </div>
+          ))}
+          {opacityKeys.map((key) => {
+            const suffix = key.slice(8);
+            return (
+              <div key={key} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+                <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.35rem" }}>{`opacity-${suffix}`}</div>
+                <div style={{ height: "48px", width: "96px", background: "var(--color-brand-500)", opacity: `var(--opacity-${suffix})`, borderRadius: "6px" }} />
+              </div>
+            );
+          })}
+        </div>
+
+        <h4 style={{ marginTop: "1rem", marginBottom: "0.5rem" }}>Legacy-compatible radius/border/opacity tokens</h4>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "0.75rem" }}>
+          {radiusLegacyKeys.map((key) => (
+            <div key={`legacy-radius-${key}`} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.35rem" }}>{`--radius-${key}`}</div>
+              <div
+                style={{
+                  height: "48px",
+                  width: "96px",
+                  borderRadius: `var(--radius-${key})`,
+                  background: "var(--color-slate-300)",
+                }}
+              />
+            </div>
+          ))}
+          {borderLegacyKeys.map((key) => (
+            <div key={`legacy-border-${key}`} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.35rem" }}>{`--border-width-${key}`}</div>
+              <div
+                style={{
+                  height: "48px",
+                  width: "96px",
+                  borderStyle: "solid",
+                  borderColor: "var(--color-slate-700)",
+                  borderWidth: `var(--border-width-${key})`,
+                  borderRadius: "6px",
+                }}
+              />
+            </div>
+          ))}
+          {opacityLegacyKeys.map((key) => (
+            <div key={`legacy-opacity-${key}`} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "0.35rem" }}>{`--opacity-${key}`}</div>
+              <div
+                style={{
+                  height: "48px",
+                  width: "96px",
+                  background: "var(--brand-500)",
+                  opacity: `var(--opacity-${key})`,
+                  borderRadius: "6px",
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={sectionStyle}>
+        <h3 style={{ marginTop: 0 }}>Additive Color Families</h3>
+        {colorFamilies.map((family) => {
+          const shades = primitiveColorDefinitions[family] || {};
+          return (
+            <div key={family} style={{ marginBottom: "0.8rem" }}>
+              <div style={{ fontWeight: 600, marginBottom: "0.4rem", fontFamily: "monospace" }}>{family}</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: "0.5rem" }}>
+                {Object.keys(shades).map((shade) => {
+                  const token = `${family}-${shade}`;
+                  const themedVar =
+                    family === "brand" || family === "brand-alt"
+                      ? `--${token}`
+                      : `--color-${token}`;
+                  return (
+                    <div key={token} style={{ border: "1px solid #e2e8f0", borderRadius: "6px", padding: "0.45rem", background: "#fff" }}>
+                      <div style={{ height: "30px", borderRadius: "4px", background: `var(${themedVar})`, border: "1px solid #cbd5e1" }} />
+                      <div style={{ fontFamily: "monospace", fontSize: "0.72rem", marginTop: "0.35rem" }}>
+                        {token} ({themedVar})
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={sectionStyle}>
+        <h3 style={{ marginTop: 0 }}>Semantic / Theme Alias Visuals</h3>
+        <h4 style={{ marginTop: 0, marginBottom: "0.5rem" }}>
+          Requested brand-alt checks
+        </h4>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "0.75rem", marginBottom: "0.9rem" }}>
+          {requestedBrandAltChecks.map((token) => (
+            <div key={`requested-${token}`} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.78rem", marginBottom: "0.4rem" }}>{token}</div>
+              <div style={{ fontFamily: "monospace", fontSize: "0.72rem", marginBottom: "0.35rem", color: "#64748b" }}>
+                {resolveSemanticTokenValue(token)}
+              </div>
+              <div
+                style={{
+                  height: "42px",
+                  borderRadius: "6px",
+                  border: token.startsWith("border-")
+                    ? `2px solid ${resolveSemanticTokenValue(token)}`
+                    : "1px solid #cbd5e1",
+                  background: token.startsWith("border-")
+                    ? "var(--bg-primary)"
+                    : resolveSemanticTokenValue(token),
+                  color: "var(--text-primary)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "0.8rem",
+                  fontWeight: 600,
+                }}
+              >
+                sample
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginBottom: "0.7rem", fontSize: "0.85rem", color: "#475569" }}>
+          showing all additive semantic/theme aliases for current theme: <strong>{semanticAliasKeys.length}</strong>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "0.75rem" }}>
+          {semanticAliasKeys.map((token) => (
+            <div key={token} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.78rem", marginBottom: "0.4rem" }}>{token}</div>
+              <div style={{ fontFamily: "monospace", fontSize: "0.72rem", marginBottom: "0.35rem", color: "#64748b" }}>
+                {resolveSemanticTokenValue(token)}
+              </div>
+              <div
+                style={{
+                  height: "42px",
+                  borderRadius: "6px",
+                  border: token.startsWith("border-")
+                    ? `2px solid ${resolveSemanticTokenValue(token)}`
+                    : "1px solid #cbd5e1",
+                  background:
+                    token.startsWith("border-")
+                      ? "var(--bg-primary)"
+                      : token.startsWith("text-") || token.startsWith("icon-")
+                      ? "var(--bg-primary)"
+                      : resolveSemanticTokenValue(token),
+                  color:
+                    token.startsWith("text-") || token.startsWith("icon-")
+                      ? resolveSemanticTokenValue(token)
+                      : "var(--text-primary)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "0.8rem",
+                  fontWeight: 600,
+                }}
+              >
+                sample
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={sectionStyle}>
+        <h3 style={{ marginTop: 0 }}>Typography Additions</h3>
+        <h4 style={{ marginTop: 0, marginBottom: "0.55rem" }}>
+          Text Style Tokens (new composite typography classes)
+        </h4>
+        <div style={{ marginBottom: "0.65rem", fontSize: "0.85rem", color: "#475569" }}>
+          utilities generated from tokens as <code>text-style-*</code>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "0.75rem", marginBottom: "1rem" }}>
+          {typographyStyleKeys.map((tokenName) => (
+            <div key={tokenName} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.65rem", background: "#fff" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.74rem", marginBottom: "0.4rem" }}>
+                {`text-style-${tokenName}`}
+              </div>
+              <div
+                className={`text-style-${tokenName}`}
+                style={{
+                  color: "var(--text-primary)",
+                  background: "var(--bg-primary)",
+                  border: "1px solid #e2e8f0",
+                  borderRadius: "6px",
+                  padding: "0.45rem 0.55rem",
+                }}
+              >
+                The quick brown fox jumps over the lazy dog
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginBottom: "0.8rem" }}>
+          <div style={{ fontFamily: "monospace", fontSize: "0.78rem", marginBottom: "0.35rem" }}>font family</div>
+          {Object.entries(fontFamilyTokens).map(([k, v]) => (
+            <div key={k} style={{ fontFamily: v, fontSize: "1rem" }}>{`${k}: The quick brown fox`}</div>
+          ))}
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "0.75rem" }}>
+          {Object.entries(allLetterSpacingTokens).map(([k, v]) => (
+            <div key={k} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem", letterSpacing: v }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.75rem", marginBottom: "0.35rem" }}>{`${k}: ${v}`}</div>
+              <div>Typography sample text</div>
+            </div>
+          ))}
+          {Object.entries(lineHeightTokens).map(([k, v]) => (
+            <div key={k} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem", lineHeight: v }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.75rem", marginBottom: "0.35rem" }}>{`${k}: ${v}`}</div>
+              <div>Line height preview with two lines of text in one block.</div>
+            </div>
+          ))}
+          {Object.entries(typographySizeTokens).map(([k, v]) => (
+            <div key={k} style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "0.6rem", fontSize: v }}>
+              <div style={{ fontFamily: "monospace", fontSize: "0.75rem", marginBottom: "0.35rem" }}>{`${k}: ${v}`}</div>
+              <div>Size preview</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+<TokenVisualPlayground />

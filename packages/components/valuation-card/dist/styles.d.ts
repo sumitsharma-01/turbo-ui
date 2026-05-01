@@ -1,0 +1,12 @@
+export declare const containerVariants: (props?: ({} & import("class-variance-authority/types").ClassProp) | undefined) => string;
+export declare const headingContainerVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headingImageVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const headingVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const contentVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleSectionVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleContainerVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const titleVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const descriptionContainerVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const descriptionVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export declare const dividerVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+//# sourceMappingURL=styles.d.ts.map

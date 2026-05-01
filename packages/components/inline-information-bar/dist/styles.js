@@ -1,0 +1,1 @@
+"use strict";import{cva as a}from"class-variance-authority";const t=a("flex items-center justify-center gap-80 py-80 px-0 w-full",{variants:{},defaultVariants:{}}),e=a("font-medium leading-4 shrink-0 text-fs-110 text-white whitespace-nowrap",{variants:{},defaultVariants:{}});export{t as containerVariants,e as labelVariants};

@@ -1,0 +1,16 @@
+export declare const bannerContainerStyles = "flex flex-col overflow-hidden rounded-120 bg-white w-full shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]";
+export declare const bannerHeroSectionStyles = "h-[160px] w-full bg-cover bg-center bg-no-repeat flex justify-center gap-360 items-center";
+export declare const bannerBottomStyles = "flex flex-col gap-100 px-120 py-160";
+export declare const bannerTextGroupStyles = "flex flex-col gap-20";
+export declare const bannerTitleStyles = "text-fs-170 leading-5 font-semibold text-slate-900 line-clamp-1";
+export declare const bannerDescriptionStyles = "text-fs-130 text-slate-700 line-clamp-2";
+export declare const bannerInfoRowStyles = "flex items-center gap-120";
+export declare const bannerFooterTextStyles = "text-fs-130 font-semibold text-slate-500";
+export declare const ratingWidgetStyles = "flex flex-col gap-60 items-center";
+export declare const ratingCardStyles = "p-80 flex flex-col items-center justify-center bg-white rounded-120 border border-blue-100";
+export declare const ratingScoreStyles = "text-fs-240 font-semibold text-brand-blue-500";
+export declare const ratingStarsContainerStyles = "flex items-center gap-20 h-120";
+export declare const ratingStarStyles = "text-xs";
+export declare const ratingTotalStyles = "text-fs-110 font-semibold text-brand-blue-300";
+export declare const bannerImageStyles = "self-end object-contain max-h-full";
+//# sourceMappingURL=styles.d.ts.map

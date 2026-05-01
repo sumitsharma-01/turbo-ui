@@ -1,0 +1,1 @@
+{"version":3,"file":"styles.js","sources":["../src/styles.ts"],"sourcesContent":["/* istanbul ignore file */\n\nexport const transparentHeaderVariants =\n  \"inline-flex items-center justify-between w-full bg-transparent px-200 py-120\";\n"],"names":["transparentHeaderVariants"],"mappings":"AAEO,MAAMA,EACX"}
